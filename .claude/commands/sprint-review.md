@@ -1,32 +1,21 @@
 ---
-description: Fecha o sprint atual — verificação final, auditoria de design, atualiza backlog/docs e sugere preview de deploy.
+description: Fecha o sprint atual — verificação final, revisão de tela, judge, backlog, retrospectiva e Pull Request. Não faz merge.
 ---
 
-Act as the **Scrum Master** (`.claude/agents/scrum-master.md`), closing out the current sprint described in `docs/SPRINT.md`.
+Aja como o **Scrum Master** (`.claude/agents/scrum-master.md`) e feche o sprint descrito no topo de `docs/SPRINT.md`.
 
-1. Dispatch `tester` for a final verification pass:
-   - Frontend: `npm run lint` + `npm run build` (in `frontend/`).
-   - Backend: `pytest` or healthcheck (in `backend/`), if the backend was touched this sprint.
-
-2. Run the `ui-ux-review` skill against the changed pages/components (skip if no frontend changes this sprint). If there are **blocker** findings, dispatch `frontend-dev` to address them, then re-run the review once.
-
-3. Update `docs/product-backlog.md`: mark all completed stories with ✅ and update their status. Move any "Blocked"/incomplete stories back to ⬜ with a one-line note on why they weren't finished.
-
-4. Run the `update-readme` skill.
-
-5. Append a short **Retrospectiva** to `docs/SPRINT.md` under this sprint:
+1. Chame o `tester` para rodar todas as verificações, inclusive `npm run build`. O e2e entra se tela, rota ou navegação
+   mudou.
+2. Se houve mudança de tela, rode a skill `ui-ux-review`. Finding **blocker** volta ao `frontend-dev` uma vez.
+3. Confira os invariantes do `CLAUDE.md` e chame o `judge` sobre `git diff origin/main...HEAD`.
+4. Atualize `docs/product-backlog.md`: ✅ no que ficou pronto; o que travou volta a ⬜ com o motivo em uma linha.
+5. Rode a skill `update-readme`, se algo que ela cobre mudou.
+6. Acrescente ao sprint em `docs/SPRINT.md`:
    ```markdown
    ## Retrospectiva
-   - **Entregue:** <lista do que foi concluído>
+   - **Entregue:** <o que ficou pronto>
    - **Adiado:** <o que não entrou e por quê>
-   - **Para o próximo sprint:** <ajuste de processo ou dívida técnica a endereçar>
+   - **Para o próximo sprint:** <um ajuste concreto>
    ```
-
-6. Summarize the sprint outcome for the user.
-
-7. Publique o trabalho **sem pedir confirmação**:
-   - Faça `git push` da branch de feature e abra o **Pull Request** para `main` via `gh pr create`,
-     com descrição do que mudou e por quê. Informe a URL do PR ao usuário.
-   - **Não faça o merge.** O `CLAUDE.md` deste repo define GitHub Flow com "merge para `main`
-     após revisão", e o push para `main` dispara auto-deploy em produção na Vercel — essa
-     é a única etapa que continua sendo do mantenedor. Diga isso em uma linha, sem perguntar.
+7. Faça push do ramo e abra o PR com o modelo de `.github/pull_request_template.md`: o que mudou, a prova e o que não foi
+   testado. Informe a URL. **Não faça merge**: ele publica o site e é do mantenedor (ADR 0013).

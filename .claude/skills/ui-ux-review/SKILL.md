@@ -10,7 +10,7 @@ Audite o estado atual do site contra `docs/identidade-visual.md`. Produza uma ta
 ## Checklist
 
 ### Tipografia
-- Todo texto usa `system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif` — sem fontes externas (CDN, Google Fonts).
+- A única fonte é a Inter, pelo `next/font`, com as do sistema como reserva. Nenhuma fonte vem de CDN.
 - Hierarquia clara: título de seção > body > legenda — consistente entre todas as páginas.
 - Comprimento de linha do body legível (~60-80 chars) — verificar uso de `max-w-*` em blocos de texto.
 
@@ -20,10 +20,11 @@ Audite o estado atual do site contra `docs/identidade-visual.md`. Produza uma ta
 - Layouts não quebram nos breakpoints principais: mobile 375px, tablet 768px, desktop 1280px.
 
 ### Cores & Contraste
-- Nenhuma cor hardcoded fora dos tokens Tailwind — buscar `#[0-9a-fA-F]{3,6}` e `rgb(` em `frontend/src/`.
-- Azul primário `#1877F2`: verificar contraste de texto sobre ele (branco deve passar WCAG AA).
-- Texto `#1C1E21` sobre fundo `#FFFFFF` e `#F0F2F5` — verificar contraste.
-- Texto secundário `#65676B` sobre fundo branco — verificar (este par está no limite de AA; confirmar).
+- Nenhuma cor fora dos tokens — buscar `#[0-9a-fA-F]{3,8}` e `rgb(` em `app/` e `components/`. Exceções legítimas:
+  `globals.css`, os ícones e a imagem de preview (`ImageResponse` não lê CSS).
+- Os quatro azuis estão no lugar certo: `--primary-link` em texto, `--primary-on-tint` sobre fundo azulado,
+  `--primary-button` só como fundo de botão. Valores e pares medidos em `docs/identidade-visual.md`.
+- Todo texto passa em WCAG AA (4,5:1; 3:1 para texto grande), nos dois modos. Meça, não estime.
 
 ### Mobile-first
 - **Todos os componentes funcionam e são legíveis em 375px** — prioridade máxima.
@@ -31,9 +32,9 @@ Audite o estado atual do site contra `docs/identidade-visual.md`. Produza uma ta
 - Botões e links com área de toque adequada (mínimo 44×44px).
 - Nada se sobrepõe ou fica cortado em telas pequenas.
 
-### Modo escuro (quando implementado)
-- Nenhum `bg-white`/`text-black` hardcoded que quebre o dark mode.
-- Tokens de dark mode conforme `docs/identidade-visual.md` (`#18191A`, `#242526`, `#E4E6EB`).
+### Modo escuro
+- Nenhum `bg-white`/`text-black` fixo que quebre o modo escuro.
+- Tokens da classe `.dark` conforme `docs/identidade-visual.md`.
 
 ### Acessibilidade
 - Landmarks semânticos: `<header>`, `<main>`, `<nav>`, `<footer>` presentes e corretos.

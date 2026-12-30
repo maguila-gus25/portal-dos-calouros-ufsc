@@ -15,8 +15,8 @@ tsconfig.tsbuildinfo
 *.pyo
 
 # Environment
-.env
-.env*.local
+.env*
+!.env.example
 
 # OS
 .DS_Store
@@ -28,3 +28,6 @@ Thumbs.db
 # Playwright
 /playwright-report/
 /test-results/
+
+# Mapa do repositório (graphify), gerado em cada máquina
+graphify-out/

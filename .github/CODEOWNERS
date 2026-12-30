@@ -18,5 +18,4 @@ docs/cursos/ @maguila-gus25
 
 # Infraestrutura e CI
 .github/ @maguila-gus25
-backend/ @maguila-gus25
-frontend/ @maguila-gus25
+.claude/ @maguila-gus25

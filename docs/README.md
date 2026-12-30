@@ -95,10 +95,11 @@ Fichas de centros fora do Campus Trindade, com informações de localização, c
 - [Tecnologias da Informação e Comunicação (TIC)](cursos/tic.md)
 
 ## Projeto
-- 🏗️ [Arquitetura](arquitetura.md) — plataforma React + Python (stack, API, deploy)
+- 🏗️ [Arquitetura](arquitetura.md) — stack, estrutura, API e SEO
+- 🧭 [Decisões](adr/) — uma por arquivo, com o porquê
 - 🎨 [Identidade Visual](identidade-visual.md) — marca de estudantes (não oficial)
 - 📋 [Product Backlog](product-backlog.md) — épicos, histórias e prioridades
-- 🚀 [Deploy](deploy.md) — publicar na Vercel (frontend) + Render (backend)
+- 🚀 [Deploy](deploy.md) — como o portal vai ao ar na Vercel
 
 > Voltar para a [visão geral do projeto](../README.md).
 
