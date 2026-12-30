@@ -30,6 +30,11 @@ test.describe("Smoke tests — Portal dos Calouros UFSC", () => {
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   });
 
+  test("slug herdado do protótipo dá 404 em vez de redirecionar", async ({ request }) => {
+    const res = await request.get("/secoes/constructor", { maxRedirects: 0 });
+    expect(res.status()).toBe(404);
+  });
+
   test("API /api/health responde 200", async ({ page }) => {
     const response = await page.request.get("/api/health");
     expect(response.status()).toBe(200);
