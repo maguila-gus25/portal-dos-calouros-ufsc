@@ -225,19 +225,19 @@
       "sourceType": "github"
     },
     "seo": {
-      "computedHash": "",
+      "computedHash": "01a735ac18ceb15536ac40b11a5712b3ab8f78ebe94748b3ebc3afc7f58a6f2f",
       "skillPath": "skills/seo/SKILL.md",
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github"
     },
     "seo-aeo-best-practices": {
-      "computedHash": "",
+      "computedHash": "edb99db85683ff99678fcb1bebc3a5653c3ea927eea9ee2534f19be86c7b8b81",
       "skillPath": "skills/seo-aeo-best-practices/SKILL.md",
       "source": "sanity-io/agent-toolkit",
       "sourceType": "github"
     },
     "seo-geo": {
-      "computedHash": "",
+      "computedHash": "56f90ba46b36563bb5461feb8462aed9283e74dfc4cdac2a98c42c4bc86a95be",
       "skillPath": "skills/seo-geo/SKILL.md",
       "source": "resciencelab/opc-skills",
       "sourceType": "github"

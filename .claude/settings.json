@@ -20,6 +20,10 @@
     "ask": [
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f)",
+      "Bash(git push * main)",
+      "Bash(git push * HEAD:main)",
       "Bash(gh pr merge:*)",
       "Bash(vercel:*)"
     ]
