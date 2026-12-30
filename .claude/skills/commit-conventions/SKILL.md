@@ -14,9 +14,10 @@ Este projeto usa mensagens em **português** com o padrão `<tipo>(<escopo>): <d
   - `fix/nome-do-bug` — correção de bug
   - `docs/o-que-mudou` — documentação de dev
   - `content/o-que-mudou` — conteúdo do portal (docs/*.md)
+  - `chore/o-que-mudou` — ferramentas, dependências, configuração
 - Commits atômicos e frequentes na branch.
 - Ao terminar: abrir **Pull Request** para `main` com descrição clara do que mudou e por quê.
-- Merge para `main` após revisão (ou auto-merge em trabalho solo).
+- O merge para `main` publica o site e é do mantenedor (ADR 0013).
 - Deletar a branch após merge.
 
 ## Tipos
@@ -31,18 +32,21 @@ Este projeto usa mensagens em **português** com o padrão `<tipo>(<escopo>): <d
 
 ## Escopos
 Use a área do repo mais afetada:
-- `backend` — `backend/`
-- `frontend` — `frontend/`
-- `content` — `docs/*.md` (dados institucionais servidos pela API)
-- `docs` — `docs/arquitetura.md`, `docs/product-backlog.md`, `docs/identidade-visual.md`, `CLAUDE.md`, `README.md`
-- `agents` — `.claude/agents`, `.claude/skills`, `.claude/commands`
-- `deps` — mudanças de dependências (`requirements.txt`, `package.json`)
-- `config` — arquivos de configuração (`.env.example`, `vite.config.ts`, etc.)
+- `frontend` — `app/` (páginas) e `components/`
+- `backend` — `app/api/`, `lib/` e `scripts/`
+- `content` — Markdown servido pelo site: seções, `docs/cursos/`, `docs/centros/`
+- `docs` — documentação de dev em `docs/`, `CLAUDE.md`, `CONTEXT.md`, `PRODUCT.md`, `README.md`
+- `adr` — `docs/adr/`
+- `agents` — `.claude/` e `docs/agents/`
+- `tests` — `tests/` e `e2e/`
+- `ci` — `.github/`
+- `deps` — `package.json` e `package-lock.json`
+- `config` — arquivos de configuração (`next.config.ts`, `tailwind.config.ts` etc.)
 
 ## Regras
 - Linha de assunto: imperativo em português ("adiciona", não "adicionado"), sem ponto final, ≤ 72 chars.
   - ex: `feat(backend): adiciona loader de Markdown com mapa slug→arquivo`
   - ex: `content(content): preenche coordenações do CTC com fonte oficial`
-  - ex: `docs(docs): atualiza arquitetura com ADR-8`
+  - ex: `docs(adr): registra a migração para Next.js`
 - Corpo (quando necessário): explicar **por que**, não apenas o quê — referenciar o ID do backlog se relevante (ex: `Resolve B-31`).
 - Uma mudança lógica por commit — não misturar atualização de conteúdo com mudança de código.

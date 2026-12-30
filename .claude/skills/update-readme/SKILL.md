@@ -1,81 +1,20 @@
 ---
 name: update-readme
-description: Regenera as seções auto-gerenciadas do README.md raiz (stack, estrutura, equipe de agentes, scripts) a partir do estado atual do repo, preservando conteúdo escrito manualmente. Use após mudanças de dependências, novos top-level folders/files, ou novos/alterados agentes/skills/commands — ou quando pedido explicitamente.
+description: Atualiza as seções do README.md raiz que descrevem o repositório (stack, estrutura, agentes, comandos, scripts) a partir do estado atual, preservando o texto escrito à mão. Use após mudar dependências, pastas de topo, agentes, skills ou comandos — ou quando pedido.
 ---
 
 # Update README
 
-Mantenha `README.md` como um ponto de entrada preciso e escaneável para humanos e para o Claude Code.
+O `README.md` é a porta de entrada para pessoas. Ele resume e aponta; o detalhe fica em `docs/`.
 
-## Procedimento
-
-1. **Leia o estado atual**:
-   - `CLAUDE.md` — visão geral da arquitetura e stack.
-   - `docs/arquitetura.md` — detalhes técnicos e ADRs.
-   - `backend/requirements.txt` (se existir) — dependências Python.
-   - `frontend/package.json` (se existir) — dependências JS e scripts.
-   - `ls .claude/agents .claude/skills .claude/commands docs` — equipe atual de agentes, skills e commands.
-
-2. **Preserve conteúdo manual**: qualquer seção entre
-   ```html
-   <!-- manual:start -->
-   ...
-   <!-- manual:end -->
-   ```
-   deve ser deixada intacta. Se o README não tiver esses marcadores, envolva a introdução/descrição escrita à mão neles antes de regenerar o resto.
-
-3. **Regenere as seções automáticas** (manter ordem para re-runs idempotentes):
-
-   ```markdown
-   # Portal dos Calouros UFSC
-
-   <!-- manual:start -->
-   <descrição de uma linha — manter o que já existe>
-   <!-- manual:end -->
-
-   ## Stack
-   - **Frontend**: React 18 + Vite + TypeScript + Tailwind CSS — Vercel
-   - **Backend**: Python + FastAPI + Pydantic v2 + SQLAlchemy — Render
-   - **Banco**: SQLite (dev) → PostgreSQL (prod)
-   - **Conteúdo**: Markdown em `docs/` como fonte única
-
-   ## Como rodar localmente
-   ```bash
-   # Backend
-   cd backend && pip install -r requirements.txt
-   uvicorn app.main:app --reload --port 8000
-
-   # Frontend
-   cd frontend && npm install && npm run dev
-   ```
-
-   ## Estrutura
-   <árvore curta: docs/, backend/app/, frontend/src/, .claude/ — uma linha por pasta explicando o propósito>
-
-   ## Conteúdo (docs/)
-   <tabela das seções: coordenações, RU, links, datas, atléticas, instagrams, mapa, histórias>
-
-   ## Equipe de Agentes
-   Este projeto é construído e mantido por uma equipe de subagentes do Claude Code seguindo um processo Scrum leve.
-
-   <tabela: nome do agente | papel — primeira frase do frontmatter `description` de cada .claude/agents/*.md>
-
-   **Slash commands disponíveis:**
-   <lista de .claude/commands/*.md com o frontmatter `description`>
-
-   ### Fluxo de trabalho
-   1. `/sprint-plan` — faz grooming de `docs/product-backlog.md` e planeja o próximo sprint em `docs/SPRINT.md`.
-   2. `/sprint-run` — executa o sprint planejado, despachando subagentes em ordem de dependência.
-   3. `/standup` — check de progresso/bloqueios (read-only, seguro rodar a qualquer hora).
-   4. `/sprint-review` — fecha o sprint: lint/build/`ui-ux-review`, atualiza backlog e README.
-
-   Veja `docs/product-backlog.md` e `docs/SPRINT.md` para o trabalho atual.
-
-   ## Deploy
-   - **Frontend**: Vercel (auto-deploy no push para `main`). Variável necessária: `VITE_API_URL`.
-   - **Backend**: Render (auto-deploy no push para `main`). Variáveis: `DATABASE_URL`, `CORS_ORIGINS`, `ENV`.
-   ```
-
-4. **Não invente detalhes** — se algo não pode ser derivado do repo (ex: URL de deploy real), deixe um placeholder: `<!-- TODO: adicionar URL de deploy -->`.
-
-5. Escreva o resultado em `README.md`.
+1. **Leia o estado real:** `package.json` (versões e scripts), `ls` da raiz, `.claude/agents`, `.claude/commands`,
+   `docs/arquitetura.md` e o topo de `docs/product-backlog.md`.
+2. **Preserve** tudo entre `<!-- manual:start -->` e `<!-- manual:end -->`, e o aviso de que o portal não é oficial.
+3. **Corrija só o que ficou falso.** Não reescreva o arquivo inteiro nem mude a ordem das seções. Confira:
+   - Stack: versões principais do `package.json`.
+   - Estrutura: pastas de topo que existem.
+   - Agentes e comandos: uma linha por arquivo, tirada do `description`.
+   - Scripts: os que existem no `package.json`.
+   - Roadmap: só o que o backlog confirma.
+4. **Não invente.** Sem fonte no repositório, deixe de fora.
+5. Confira que todo caminho e link relativo citado existe.
