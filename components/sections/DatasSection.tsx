@@ -45,6 +45,7 @@ function DatesTimeline({ table }: { table: TableBlock }) {
             {row.length > 1 && (
               <dl className="mt-2 space-y-1">
                 {row.slice(1).map((cell, ci) => {
+                  if (!cell.html) return null;
                   const label = table.header[ci + 1]?.text;
                   return (
                     <div key={ci} className="flex flex-wrap gap-x-1.5 text-[15px]">

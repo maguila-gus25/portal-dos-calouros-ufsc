@@ -86,7 +86,7 @@ portal-dos-calouros-ufsc/
 | 🏛️ Coordenações | E-mail, telefone, sala e horário das coordenações do CTC | [`coordenacoes.md`](docs/coordenacoes.md) |
 | 🍽️ Carteira do RU | Como se cadastrar e usar o Restaurante Universitário | [`carteira-ru.md`](docs/carteira-ru.md) |
 | 🔗 Links importantes | CAGR, Moodle, e-mail, eduroam, PRAE | [`links-importantes.md`](docs/links-importantes.md) |
-| 📅 Datas importantes | Calendário acadêmico 2026 completo | [`datas-importantes.md`](docs/datas-importantes.md) |
+| 📅 Datas importantes | Calendário acadêmico 2027 | [`datas-importantes.md`](docs/datas-importantes.md) |
 | 🎉 Atléticas e festas | Atléticas de cada curso, festas tradicionais | [`atleticas-e-festas.md`](docs/atleticas-e-festas.md) |
 | 📸 Instagrams e perfis | Perfis oficiais e estudantis para seguir | [`instagrams.md`](docs/instagrams.md) |
 | 🗺️ Mapa da universidade | Mapa interativo com marcadores do campus (Leaflet.js) | [`mapa.md`](docs/mapa.md) |
