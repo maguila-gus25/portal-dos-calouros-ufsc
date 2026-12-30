@@ -1,23 +1,31 @@
 {
-  "version": 1,
   "skills": {
-    "seo": {
+    "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "installMode": "copy",
+      "skillPath": "skills/accessibility/SKILL.md",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "github",
+      "sourceType": "github"
+    },
+    "seo": {
+      "computedHash": "",
       "skillPath": "skills/seo/SKILL.md",
-      "computedHash": "01a735ac18ceb15536ac40b11a5712b3ab8f78ebe94748b3ebc3afc7f58a6f2f"
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
     },
     "seo-aeo-best-practices": {
-      "source": "sanity-io/agent-toolkit",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/seo-aeo-best-practices/SKILL.md",
-      "computedHash": "edb99db85683ff99678fcb1bebc3a5653c3ea927eea9ee2534f19be86c7b8b81"
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
     },
     "seo-geo": {
-      "source": "resciencelab/opc-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/seo-geo/SKILL.md",
-      "computedHash": "56f90ba46b36563bb5461feb8462aed9283e74dfc4cdac2a98c42c4bc86a95be"
+      "source": "resciencelab/opc-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
