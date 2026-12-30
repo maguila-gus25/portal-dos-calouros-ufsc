@@ -59,7 +59,7 @@ Trimestres de 2027: _A preencher_. A resolução de 2027 não traz as datas da g
 | **Prazo de trancamento de matrícula do semestre** | **15/09** | |
 | SEPEX 2027 (24ª Semana de Ensino, Pesquisa, Extensão e Inovação) | 18 a 22/10 | |
 | Vestibular UFSC 2028 | 04 e 05/12 | |
-| 1ª Etapa de Matrículas de 2028.1 (veteranos) | 10 a 17/12 | |
+| 1ª Etapa de Matrículas de 2028.1 (veteranos) | 10 a 17/12 | A resolução também cita 10 a 14/12: confirme antes |
 | Período de recuperação | 13 a 15/12 | |
 | **Fim das aulas** | **15/12** | |
 | Início do recesso escolar | 17/12 | |

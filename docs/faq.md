@@ -131,8 +131,8 @@ Para solicitar:
 
 Detalhes e critérios em: <https://prae.ufsc.br/isencao-alimentacao/>
 
-Os prazos de inscrição para bolsas e benefícios PRAE em 2026 estão em
-[Datas importantes](datas-importantes.md).
+As datas em que abrem as bolsas e benefícios da PRAE em 2027 estão em
+[Datas importantes](datas-importantes.md). O prazo final sai em cada edital.
 
 Guia completo do RU em [Carteira do RU](carteira-ru.md).
 
@@ -197,7 +197,7 @@ Instruções completas em [Links importantes](links-importantes.md), seção "Wi
 
 ### Existem bolsas de estudo disponíveis? Quais?
 
-Sim. A PRAE (Pró-Reitoria de Assuntos Estudantis) oferece diferentes tipos de
+Sim. A PRAE (Pró-Reitoria de Permanência e Assuntos Estudantis) oferece diferentes tipos de
 bolsas e auxílios para estudantes em situação de vulnerabilidade socioeconômica,
 entre elas:
 
@@ -206,8 +206,8 @@ entre elas:
 - **Isenção no RU** (gratuidade alimentar)
 - **Auxílio Creche**
 
-Os processos seletivos abrem no início de cada semestre. Os prazos de inscrição
-para 2026 estão em [Datas importantes](datas-importantes.md), seção "PRAE — Bolsas e Assistência Estudantil 2026".
+Os processos seletivos abrem no início de cada semestre. As datas de abertura
+em 2027 estão em [Datas importantes](datas-importantes.md), e o prazo final sai em cada edital.
 
 Para detalhes sobre critérios e documentação: <https://prae.ufsc.br/>
 
@@ -218,7 +218,7 @@ Para detalhes sobre critérios e documentação: <https://prae.ufsc.br/>
 
 ### O que é a PRAE e como ela pode me ajudar?
 
-A PRAE é a **Pró-Reitoria de Assuntos Estudantis** da UFSC. É o setor responsável
+A PRAE é a **Pró-Reitoria de Permanência e Assuntos Estudantis** da UFSC. É o setor responsável
 por apoiar estudantes em situação de vulnerabilidade socioeconômica e garantir
 condições para que você consiga se manter no curso.
 
