@@ -85,15 +85,15 @@ function ProfileGrid({ table, badge }: { table: TableBlock; badge?: Badge }) {
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <p
-                  className="font-semibold text-sm text-foreground leading-snug"
+                  className="font-bold text-foreground leading-snug"
                   dangerouslySetInnerHTML={{ __html: profile.name.html }}
                 />
                 {badge && (
                   <span
                     className={
                       badge === "Oficial"
-                        ? "text-[10px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary-on-tint"
-                        : "text-[10px] font-medium px-2 py-0.5 rounded-full bg-muted text-foreground"
+                        ? "text-xs font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary-on-tint"
+                        : "text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-foreground"
                     }
                   >
                     {badge}
@@ -102,7 +102,7 @@ function ProfileGrid({ table, badge }: { table: TableBlock; badge?: Badge }) {
               </div>
               {profile.description && (
                 <p
-                  className="text-xs text-muted-foreground mt-0.5 leading-relaxed"
+                  className="text-sm text-muted-foreground mt-0.5 leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: profile.description.html }}
                 />
               )}
@@ -114,17 +114,17 @@ function ProfileGrid({ table, badge }: { table: TableBlock; badge?: Badge }) {
               href={profile.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-on-tint bg-primary/10 hover:bg-primary/20 rounded-full px-3 py-2 min-h-[44px] transition-colors self-start"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-on-tint bg-primary/10 hover:bg-primary/20 rounded px-3 py-2 min-h-[44px] transition-colors self-start"
             >
               <ExternalLink size={12} aria-hidden />
               {profile.handle ?? "Ver perfil"}
             </a>
           ) : profile.handle ? (
-            <span className="text-xs font-medium text-muted-foreground px-1">{profile.handle}</span>
+            <span className="text-sm font-medium text-muted-foreground px-1">{profile.handle}</span>
           ) : (
             profile.fallbackHtml && (
               <p
-                className="text-xs text-muted-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline"
+                className="text-sm text-muted-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline"
                 dangerouslySetInnerHTML={{ __html: profile.fallbackHtml }}
               />
             )

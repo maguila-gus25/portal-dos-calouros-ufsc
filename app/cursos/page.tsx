@@ -1,7 +1,9 @@
-import { ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
-import Link from "next/link";
 import { listCenters, listCourses } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
+import { ListaCursos } from "@/components/ListaCursos";
+import { PageHero } from "@/components/PageHero";
+import { Folha } from "@/components/Rabisco";
+import { SearchInput } from "@/components/SearchInput";
 import { breadcrumbSchema, absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -45,7 +47,7 @@ export default function CoursesPage() {
   );
 
   return (
-    <div className="space-y-6">
+    <>
       <JsonLd
         schema={breadcrumbSchema([
           { name: "Início", path: "/" },
@@ -53,55 +55,21 @@ export default function CoursesPage() {
         ])}
       />
 
-      <Link href="/centros" className="inline-flex items-center gap-1 text-sm text-primary-link hover:underline">
-        <ChevronLeft size={15} aria-hidden />
-        Todos os centros
-      </Link>
+      <PageHero titulo="Cursos da UFSC" voltar={{ href: "/", label: "Início" }} rabisco="capelo">
+        <p>Todos os cursos de graduação, agrupados por centro de ensino.</p>
+        <SearchInput className="mt-5 max-w-xl" placeholder="Ex.: Agronomia" label="Nome do curso" />
+      </PageHero>
 
-      <section className="bg-hero-gradient rounded-lg px-8 py-10 text-white">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-            <GraduationCap size={20} aria-hidden />
-          </div>
-        </div>
-        <h1 className="text-3xl font-bold">Cursos da UFSC</h1>
-        <p className="text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.35)] mt-1 max-w-md leading-relaxed text-sm">
-          Todos os cursos de graduação, agrupados por centro de ensino.
-        </p>
-      </section>
-
-      {sortedGroups.map(([key, group]) => (
-        <section key={key} className="space-y-3" aria-labelledby={`grupo-${key}`}>
-          <h2 id={`grupo-${key}`} className="text-lg font-bold text-foreground">
-            {group.title}
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {group.courses.map((course) => (
-              <li key={course.slug}>
-                <Link
-                  href={`/cursos/${course.slug}`}
-                  className="card p-4 flex items-start gap-3 no-underline hover:border-primary hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-150 group h-full"
-                >
-                  <div className="section-icon-wrapper icon-blue mt-0.5">
-                    <GraduationCap size={18} aria-hidden />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-foreground text-sm leading-snug">{course.title}</p>
-                    {course.turno && (
-                      <p className="text-xs text-muted-foreground mt-0.5">{course.turno}</p>
-                    )}
-                  </div>
-                  <ChevronRight
-                    size={15}
-                    className="text-gray-400 group-hover:text-primary flex-shrink-0 mt-1"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+      <Folha className="space-y-10">
+        {sortedGroups.map(([key, group]) => (
+          <section key={key} aria-labelledby={`grupo-${key}`}>
+            <h2 id={`grupo-${key}`} className="border-b-2 border-foreground pb-2 text-2xl font-extrabold leading-tight tracking-tight">
+              {group.title}
+            </h2>
+            <ListaCursos courses={group.courses} />
+          </section>
+        ))}
+      </Folha>
+    </>
   );
 }

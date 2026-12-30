@@ -45,7 +45,7 @@ function Steps({ list }: { list: ListBlock }) {
             {i + 1}
           </span>
           <div
-            className="flex-1 pt-0.5 text-sm text-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline [&_strong]:font-semibold"
+            className="flex-1 pt-0.5 text-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline [&_strong]:font-semibold"
             dangerouslySetInnerHTML={{ __html: linkifyContacts(item.html) }}
           />
         </li>
@@ -62,7 +62,7 @@ function Alert({ block }: { block: BlockquoteBlock }) {
     >
       <TriangleAlert size={18} className="text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" aria-hidden />
       <div
-        className="text-sm text-amber-900 dark:text-amber-200 leading-relaxed [&_p]:my-1 [&_a]:underline [&_a]:font-medium"
+        className="text-amber-900 dark:text-amber-200 leading-relaxed [&_p]:my-1 [&_a]:underline [&_a]:font-medium"
         dangerouslySetInnerHTML={{ __html: linkifyContacts(block.html) }}
       />
     </div>

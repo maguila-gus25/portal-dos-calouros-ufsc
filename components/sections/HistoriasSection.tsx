@@ -62,7 +62,7 @@ function StoriesChapter({ heading, body }: { heading?: HeadingBlock; body: Secti
   return (
     <section className="space-y-4">
       {heading && (
-        <h2 className="text-lg font-bold text-foreground" dangerouslySetInnerHTML={{ __html: heading.html }} />
+        <h2 className="text-2xl font-extrabold tracking-tight text-foreground" dangerouslySetInnerHTML={{ __html: heading.html }} />
       )}
 
       {stories.length === 0 ? (

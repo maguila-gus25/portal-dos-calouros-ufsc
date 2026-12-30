@@ -19,7 +19,7 @@ const CAMPUS_ZOOM = 15;
 
 const CATEGORY_COLORS: Record<MapMarker["category"], string> = {
   food: "#22C55E",
-  study: "#1877F2",
+  study: "#003893",
   admin: "#F59E0B",
   health: "#EF4444",
   transport: "#8B5CF6",
@@ -246,7 +246,7 @@ export default function MapView() {
               `<span style="font-size:0.75rem;color:#4B5563;display:block;margin-bottom:6px">${categoryLabel}</span>` +
               `<span style="font-size:0.8rem;line-height:1.4">${marker.description}</span>` +
               (marker.link
-                ? `<a href="${marker.link}" style="display:block;margin-top:8px;padding:10px 0;font-size:0.8rem;color:#1565C0;font-weight:600;text-decoration:underline">Ver página do centro →</a>`
+                ? `<a href="${marker.link}" style="display:block;margin-top:8px;padding:10px 0;font-size:0.8rem;color:#003893;font-weight:600;text-decoration:underline">Ver página do centro →</a>`
                 : ""),
             { maxWidth: 240, className: "leaflet-popup-portal" }
           );
@@ -278,18 +278,18 @@ export default function MapView() {
   }, [activeCategory]);
 
   return (
-    <div className="w-full rounded-xl overflow-hidden border border-surface-border shadow-card">
+    <div className="isolate w-full rounded overflow-hidden border border-border">
       {/* Filtro por categoria */}
-      <div className="flex gap-2 flex-wrap p-3 bg-surface border-b border-surface-border overflow-x-auto">
-        {/* Finding 1: py-2 + min-h-[36px] para toque mobile adequado */}
+      <div className="flex gap-2 flex-wrap p-3 bg-card border-b border-border overflow-x-auto">
+        {/* Finding 1: py-2 + min-h-[44px] para toque mobile adequado */}
         <button
           onClick={() => setActiveCategory(null)}
           aria-pressed={activeCategory === null}
-          className={`px-3 py-2 min-h-[36px] rounded-full text-xs font-medium transition-colors whitespace-nowrap
+          className={`px-3 py-2 min-h-[44px] rounded-full text-xs font-medium transition-colors whitespace-nowrap
             ${
               activeCategory === null
-                ? "bg-[#1565C0] text-white"
-                : "bg-surface border border-surface-border text-ink-primary hover:bg-surface-alt"
+                ? "bg-primary text-primary-foreground"
+                : "bg-card border border-border text-foreground hover:bg-muted"
             }`}
         >
           Todos
@@ -302,13 +302,13 @@ export default function MapView() {
                 setActiveCategory(activeCategory === cat ? null : cat)
               }
               aria-pressed={activeCategory === cat}
-              className={`px-3 py-2 min-h-[36px] rounded-full text-xs font-medium transition-colors whitespace-nowrap
+              className={`px-3 py-2 min-h-[44px] rounded-full text-xs font-medium transition-colors whitespace-nowrap
                 ${
                   activeCategory === cat
                     ? DARK_BG_CATEGORIES.has(cat)
                       ? "text-white"
                       : "text-gray-900"
-                    : "bg-surface border border-surface-border text-ink-primary hover:bg-surface-alt"
+                    : "bg-card border border-border text-foreground hover:bg-muted"
                 }`}
               style={
                 activeCategory === cat
@@ -325,11 +325,11 @@ export default function MapView() {
       {/* Sub-wrapper relative: mapa + legenda sem sobreposição nos chips */}
       <div className="relative">
         {/* Legenda — absolute dentro do sub-wrapper do mapa (Finding 2) */}
-        <div className="absolute top-3 right-3 z-[1000] bg-surface/95 backdrop-blur-sm border border-surface-border rounded-lg p-3 shadow-card-hover">
-          <p className="text-xs font-semibold text-ink-primary mb-2">Legenda</p>
+        <div className="absolute top-3 right-3 z-[1000] bg-card/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-lg">
+          <p className="text-xs font-semibold text-foreground mb-2">Legenda</p>
           <ul className="space-y-1.5">
             {(Object.keys(CATEGORY_COLORS) as MapMarker["category"][]).map((cat) => (
-              <li key={cat} className="flex items-center gap-2 text-xs text-ink-primary">
+              <li key={cat} className="flex items-center gap-2 text-xs text-foreground">
                 <span
                   className="w-3 h-3 rounded-full flex-shrink-0"
                   style={{ backgroundColor: CATEGORY_COLORS[cat] }}

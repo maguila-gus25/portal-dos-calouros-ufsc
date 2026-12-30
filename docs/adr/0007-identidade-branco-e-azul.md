@@ -1,6 +1,7 @@
 ---
-status: accepted
+status: superseded
 date: 2026-07-14
+superseded_by: 0014
 ---
 
 # Identidade branca e azul, no estilo do Facebook

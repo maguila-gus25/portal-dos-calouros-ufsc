@@ -17,6 +17,8 @@ export interface SectionSummary {
 export interface InlineContent {
   text: string;
   html: string;
+  /** Só em itens de lista de tarefas (`- [ ] …`): o marked tira a marca do texto e do HTML. */
+  task?: true;
 }
 
 export type SectionBlock =
@@ -92,6 +94,45 @@ const SLUG_MAP: Record<string, { file: string; title: string; description: strin
   },
 };
 
+/** Seções com rota própria: `/secoes/<slug>` redireciona para ela, que é a canônica. */
+export const SECTION_ROUTES: Record<string, string> = {
+  faq: "/faq",
+  checklist: "/checklist",
+  mapa: "/mapa",
+};
+
+export function sectionHref(slug: string): string {
+  return SECTION_ROUTES[slug] ?? `/secoes/${slug}`;
+}
+
+const REPO_DOCS_URL = "https://github.com/maguila-gus25/portal-dos-calouros-ufsc/blob/main/docs/";
+
+/**
+ * Os arquivos de `docs/` se ligam por caminho relativo (`../mapa.md`), que funciona no
+ * GitHub mas dá 404 no site. Converte para a rota do portal; o que não tem rota vai para o GitHub.
+ */
+export function internalHref(href: string): string {
+  if (/^([a-z][a-z\d+.-]*:|\/|#)/i.test(href)) return href;
+  const [, pasta, nome, ancora = ""] = href.match(/^(?:\.{1,2}\/)*(?:(cursos|centros)\/)?([\w-]+)\.md(#.*)?$/) ?? [];
+  if (nome) {
+    if (pasta) return `/${pasta}/${nome}${ancora}`;
+    const slug = Object.keys(SLUG_MAP).find((s) => SLUG_MAP[s].file === `${nome}.md`);
+    if (slug) return sectionHref(slug) + ancora;
+    if (fs.existsSync(path.join(DOCS_DIR, "cursos", `${nome}.md`))) return `/cursos/${nome}${ancora}`;
+  }
+  const lista = href.match(/^(?:\.{1,2}\/)*(cursos|centros)\/?$/);
+  return lista ? `/${lista[1]}` : new URL(href, REPO_DOCS_URL).toString();
+}
+
+marked.use({
+  renderer: {
+    link(href, _title, text) {
+      const rota = internalHref(href);
+      return rota === href ? false : `<a href="${rota}">${text}</a>`; // false = renderizador padrão
+    },
+  },
+});
+
 /**
  * Wraps `matter()` so a single file with malformed frontmatter (e.g. an unclosed
  * YAML list) can't crash the whole loader. Content is community-contributed via
@@ -154,7 +195,11 @@ export function parseBlocks(md: string): SectionBlock[] {
         blocks.push({
           type: "list",
           ordered: list.ordered,
-          items: list.items.map((item: Tokens.ListItem) => ({ text: item.text, html: listItemHtml(item.tokens) })),
+          items: list.items.map((item: Tokens.ListItem) => ({
+            text: item.text,
+            html: listItemHtml(item.tokens),
+            ...(item.task && { task: true as const }),
+          })),
         });
         break;
       }
@@ -316,52 +361,65 @@ export function getCenter(slug: string): Center | null {
   return null;
 }
 
+/** Minúsculas e sem acento, com o mesmo comprimento do texto NFC de entrada. */
+export function normalizeText(text: string): string {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+/** Tira a marcação do Markdown, para a busca e os trechos mostrarem texto de gente. */
+export function plainText(md: string): string {
+  return md
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<((?:https?:|mailto:)[^>\s]+)>/g, "$1")
+    .replace(/^\s*\|?[\s|:-]*-{3,}[\s|:-]*$/gm, "")
+    .replace(/^[ \t>]*(?:#{1,6}|[-*+] \[[ xX]\]|[-*+]|\d+\.)[ \t]+/gm, "")
+    .replace(/^>[ \t]?/gm, "")
+    .replace(/\*\*|`/g, "")
+    .replace(/(^|[\s(])_(?=\S)|(\S)_(?=[\s).,;:]|$)/gm, "$1$2")
+    .replace(/[ \t]*\|[ \t]*/g, " ")
+    .replace(/\s+/g, " ")
+    .normalize("NFC")
+    .trim();
+}
+
 function snippet(text: string, query: string, context = 80): string {
-  const lower = text.toLowerCase();
-  const idx = lower.indexOf(query);
-  if (idx === -1) return (text.slice(0, context) + "…").trim();
+  const idx = normalizeText(text).indexOf(query);
+  if (idx === -1) return text.length > context * 2 ? text.slice(0, context * 2).trim() + "…" : text;
   const start = Math.max(0, idx - context);
   const end = Math.min(text.length, idx + query.length + context);
-  const prefix = start > 0 ? "…" : "";
-  const suffix = end < text.length ? "…" : "";
-  return (prefix + text.slice(start, end).trim() + suffix).replace(/\n/g, " ");
+  return (start > 0 ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
 }
 
 export function search(query: string): SearchResult[] {
-  const q = query.toLowerCase().trim();
+  const q = normalizeText(query.trim());
   if (!q) return [];
-  const results: SearchResult[] = [];
+  const noTitulo: SearchResult[] = [];
+  const noTexto: SearchResult[] = [];
+
+  const add = (type: SearchResult["type"], slug: string, title: string, md: string) => {
+    const text = plainText(md.replace(/^\s*# .*$/m, ""));
+    const tituloBate = normalizeText(title).includes(q);
+    if (!tituloBate && !normalizeText(text).includes(q)) return;
+    (tituloBate ? noTitulo : noTexto).push({ type, slug, title, snippet: snippet(text, q) });
+  };
 
   for (const slug of Object.keys(SLUG_MAP)) {
     const section = getSection(slug);
-    if (section && section.content_md.toLowerCase().includes(q)) {
-      results.push({ type: "section", slug: section.slug, title: section.title, snippet: snippet(section.content_md, q) });
+    if (section) add("section", slug, section.title, section.content_md);
+  }
+
+  for (const [type, files, titleKey] of [
+    ["course", iterCourseFiles(), "curso"],
+    ["centro", iterCenterFiles(), "titulo"],
+  ] as const) {
+    for (const filePath of files) {
+      const parsed = safeMatter(fs.readFileSync(filePath, "utf-8"), filePath);
+      if (!parsed) continue;
+      const { content, data } = parsed;
+      const name = path.basename(filePath, ".md");
+      add(type, String(data.slug ?? name), String(data[titleKey] ?? name), content);
     }
   }
 
-  for (const filePath of iterCourseFiles()) {
-    const raw = fs.readFileSync(filePath, "utf-8");
-    const parsed = safeMatter(raw, filePath);
-    if (!parsed) continue;
-    const { content, data } = parsed;
-    const title = String(data.curso ?? path.basename(filePath, ".md"));
-    const courseSlug = String(data.slug ?? path.basename(filePath, ".md"));
-    if (content.toLowerCase().includes(q) || title.toLowerCase().includes(q)) {
-      results.push({ type: "course", slug: courseSlug, title, snippet: snippet(content, q) });
-    }
-  }
-
-  for (const filePath of iterCenterFiles()) {
-    const raw = fs.readFileSync(filePath, "utf-8");
-    const parsed = safeMatter(raw, filePath);
-    if (!parsed) continue;
-    const { content, data } = parsed;
-    const title = String(data.titulo ?? path.basename(filePath, ".md"));
-    const centerSlug = String(data.slug ?? path.basename(filePath, ".md"));
-    if (content.toLowerCase().includes(q) || title.toLowerCase().includes(q)) {
-      results.push({ type: "centro", slug: centerSlug, title, snippet: snippet(content, q) });
-    }
-  }
-
-  return results;
+  return [...noTitulo, ...noTexto];
 }

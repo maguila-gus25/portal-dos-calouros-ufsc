@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
@@ -8,9 +8,15 @@ interface SearchInputProps {
   initialQuery?: string;
   className?: string;
   placeholder?: string;
+  label?: string;
 }
 
-export function SearchInput({ initialQuery = "", className = "", placeholder = "Buscar coordenação, curso, RU…" }: SearchInputProps) {
+export function SearchInput({
+  initialQuery = "",
+  className = "",
+  placeholder = "Ex.: matrícula",
+  label = "Buscar no portal",
+}: SearchInputProps) {
   const [value, setValue] = useState(initialQuery);
   const router = useRouter();
 
@@ -22,18 +28,25 @@ export function SearchInput({ initialQuery = "", className = "", placeholder = "
   }
 
   return (
-    <form role="search" onSubmit={handleSubmit} className={`relative flex items-center ${className}`}>
-      <label htmlFor="search-input" className="sr-only">Buscar no portal</label>
-      <Search size={15} className="absolute left-3 text-muted-foreground pointer-events-none" aria-hidden />
+    // `action` e `name` fazem a busca funcionar também antes de o JavaScript carregar.
+    <form role="search" action="/busca" onSubmit={handleSubmit} className={`flex ${className}`}>
       <input
-        id="search-input"
+        name="q"
         type="search"
+        aria-label={label}
         placeholder={placeholder}
         value={value}
         onChange={(e) => setValue(e.target.value)}
         minLength={2}
-        className="w-full rounded-full bg-muted border border-transparent focus:border-primary focus:bg-card pl-8 pr-4 py-1.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="h-14 min-w-0 flex-1 rounded-l rounded-r-none border-2 border-r-0 border-hero bg-white px-4 text-lg text-band placeholder:text-band placeholder:opacity-70 dark:border-white"
       />
+      <button
+        type="submit"
+        aria-label="Buscar"
+        className="grid w-14 shrink-0 place-items-center rounded-r bg-primary text-primary-foreground"
+      >
+        <ArrowRight size={24} aria-hidden />
+      </button>
     </form>
   );
 }

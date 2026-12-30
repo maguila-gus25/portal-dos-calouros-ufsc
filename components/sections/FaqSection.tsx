@@ -1,4 +1,3 @@
-import { HelpCircle } from "lucide-react";
 import type { SectionBlock } from "@/lib/content";
 import { linkifyContacts } from "./contactUtils";
 import { ProseBlockGroup } from "./ProseBlocks";
@@ -92,7 +91,7 @@ export function FaqSection({ blocks }: { blocks: SectionBlock[] }) {
         <section key={ci} aria-labelledby={`faq-cat-${ci}`}>
           <h2
             id={`faq-cat-${ci}`}
-            className="text-base font-bold text-muted-foreground uppercase tracking-wide mb-3 px-1"
+            className="mb-3 text-2xl font-extrabold leading-tight tracking-tight"
             dangerouslySetInnerHTML={{ __html: category.heading.html }}
           />
 
@@ -122,37 +121,26 @@ function FaqCard({ question }: { question: FaqQuestion }) {
 
   return (
     <li className="card p-4 sm:p-5">
-      <div className="flex items-start gap-3">
-        <span
-          className="section-icon-wrapper icon-blue flex-shrink-0 mt-0.5"
-          aria-hidden
-        >
-          <HelpCircle size={16} />
-        </span>
+      <h3
+        className="mb-2 text-lg font-bold leading-snug text-foreground"
+        dangerouslySetInnerHTML={{ __html: heading.html }}
+      />
 
-        <div className="flex-1 min-w-0">
-          <h3
-            className="font-semibold text-base text-foreground leading-snug mb-2"
-            dangerouslySetInnerHTML={{ __html: heading.html }}
-          />
-
-          <div className="space-y-2 text-sm text-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline [&_strong]:font-semibold [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_code]:bg-muted [&_code]:px-1 [&_code]:rounded [&_code]:text-xs [&_code]:font-mono">
-            {mainBody.map((block, i) => (
-              <FaqBodyBlock key={i} block={block} />
-            ))}
-          </div>
-
-          {sources.map((block, i) =>
-            block.type === "blockquote" ? (
-              <p
-                key={i}
-                className="mt-3 text-xs text-muted-foreground border-l-2 border-border pl-3 leading-relaxed [&_a]:text-primary-link [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: linkifyContacts(block.html) }}
-              />
-            ) : null
-          )}
-        </div>
+      <div className="space-y-2 text-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline [&_strong]:font-semibold [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_code]:bg-muted [&_code]:px-1 [&_code]:rounded [&_code]:text-xs [&_code]:font-mono">
+        {mainBody.map((block, i) => (
+          <FaqBodyBlock key={i} block={block} />
+        ))}
       </div>
+
+      {sources.map((block, i) =>
+        block.type === "blockquote" ? (
+          <div
+            key={i}
+            className="mt-3 text-sm text-muted-foreground border-l-2 border-border pl-3 leading-relaxed [&_a]:text-primary-link [&_a]:underline"
+            dangerouslySetInnerHTML={{ __html: linkifyContacts(block.html) }}
+          />
+        ) : null
+      )}
     </li>
   );
 }

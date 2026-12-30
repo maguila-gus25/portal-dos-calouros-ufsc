@@ -1,11 +1,12 @@
-import { ChevronLeft } from "lucide-react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSection } from "@/lib/content";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
+import { Folha } from "@/components/Rabisco";
 import { SugerirCorrecao } from "@/components/SugerirCorrecao";
 import { breadcrumbSchema, faqPageSchema, SITE_NAME, absoluteUrl } from "@/lib/seo";
+import { rabiscoDaSecao } from "@/lib/rabiscos";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,7 +41,7 @@ export default function FaqPage() {
   const faqSchema = faqPageSchema(section.blocks);
 
   return (
-    <article className="space-y-4">
+    <article>
       {faqSchema && <JsonLd schema={faqSchema} />}
       <JsonLd
         schema={breadcrumbSchema([
@@ -49,19 +50,15 @@ export default function FaqPage() {
         ])}
       />
 
-      <Link href="/" className="inline-flex items-center gap-1 text-sm text-primary-link hover:underline">
-        <ChevronLeft size={15} aria-hidden />
-        Voltar para o início
-      </Link>
+      <PageHero titulo={section.title} voltar={{ href: "/", label: "Início" }} rabisco={rabiscoDaSecao("faq")}>
+        <p>{section.description}</p>
+      </PageHero>
 
-      <header className="card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold leading-snug">{section.title}</h1>
-        <p className="text-muted-foreground mt-1">{section.description}</p>
-      </header>
-
+      <Folha className="space-y-6">
       <FaqSection blocks={section.blocks} />
 
       <SugerirCorrecao titulo={section.title} caminho="/faq" />
+      </Folha>
     </article>
   );
 }

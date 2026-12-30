@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
  * Favicon do portal (convenção `app/icon.tsx` do Next.js 15).
  *
  * Reaproveita o mesmo símbolo da identidade visual usado em `components/Header.tsx`
- * — quadrado com o gradiente da marca (`hero-gradient`) e um chapéu de formatura
+ * — quadrado azul e um chapéu de formatura
  * branco — mas redesenhado como SVG inline porque o `ImageResponse` (Satori) não
  * renderiza componentes React como o `GraduationCap` do lucide-react, só JSX puro
  * (divs, svg, path...). Os `d` dos paths abaixo são os mesmos dados de traçado do
@@ -26,7 +26,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #156bf4 0%, #8c35e3 100%)",
+          background: "#003893",
           borderRadius: 7,
         }}
       >

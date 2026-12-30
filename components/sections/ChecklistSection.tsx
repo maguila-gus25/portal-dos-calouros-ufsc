@@ -1,57 +1,10 @@
 import { CheckCircle2 } from "lucide-react";
 import type { SectionBlock } from "@/lib/content";
+import { checklistPhases, passoId } from "@/lib/checklist";
 import { linkifyContacts } from "./contactUtils";
 import { ProseBlock, ProseBlockGroup } from "./ProseBlocks";
 
-type HeadingBlock = Extract<SectionBlock, { type: "heading" }>;
 type ListBlock = Extract<SectionBlock, { type: "list" }>;
-
-interface ChecklistPhase {
-  heading?: HeadingBlock;
-  body: SectionBlock[];
-}
-
-/**
- * Splits the flat block list into phases delimited by H2 headings.
- * Blocks that appear before the first H2 end up in a preamble phase (no heading).
- */
-function splitByH2(blocks: SectionBlock[]): ChecklistPhase[] {
-  const phases: ChecklistPhase[] = [];
-  let current: ChecklistPhase = { body: [] };
-
-  for (const block of blocks) {
-    if (block.type === "heading" && block.depth === 2) {
-      if (current.heading || current.body.length > 0) {
-        phases.push(current);
-      }
-      current = { heading: block as HeadingBlock, body: [] };
-    } else {
-      current.body.push(block);
-    }
-  }
-
-  if (current.heading || current.body.length > 0) {
-    phases.push(current);
-  }
-
-  return phases;
-}
-
-/**
- * Returns true when the item's rendered HTML contains a GFM task-list checkbox
- * (`<input type="checkbox"`), meaning the source was `- [ ] …` or `- [x] …`.
- */
-function isTaskItem(html: string): boolean {
-  return /<input[^>]+type=["']checkbox["']/i.test(html);
-}
-
-/**
- * Strips the GFM checkbox `<input …>` element from the already-rendered HTML so we can
- * render our own visual check indicator instead.
- */
-function stripCheckbox(html: string): string {
-  return html.replace(/<input[^>]+type=["']checkbox["'][^>]*\/?>/gi, "").trim();
-}
 
 /**
  * Dedicated UI for the "Checklist da primeira semana" section.
@@ -59,33 +12,28 @@ function stripCheckbox(html: string): string {
  * visual check cards. Non-task list items and any other blocks fall back to ProseBlocks.
  */
 export function ChecklistSection({ blocks }: { blocks: SectionBlock[] }) {
-  const phases = splitByH2(blocks);
+  const phases = checklistPhases(blocks);
 
   return (
     <div className="space-y-8">
       {phases.map((phase, pi) => (
         <section key={pi} aria-labelledby={phase.heading ? `cl-phase-${pi}` : undefined}>
           {phase.heading && (
-            <div className="flex items-center gap-2 mb-3">
-              <span className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold" aria-hidden>
-                {pi + 1}
-              </span>
-              <h2
-                id={`cl-phase-${pi}`}
-                className="text-base font-bold text-foreground"
-                dangerouslySetInnerHTML={{ __html: phase.heading.html }}
-              />
-            </div>
+            <h2
+              id={`cl-phase-${pi}`}
+              className="mb-3 text-2xl font-extrabold leading-tight tracking-tight"
+              dangerouslySetInnerHTML={{ __html: phase.heading.html }}
+            />
           )}
 
-          <PhaseBody blocks={phase.body} />
+          <PhaseBody blocks={phase.body} fase={pi} />
         </section>
       ))}
     </div>
   );
 }
 
-function PhaseBody({ blocks }: { blocks: SectionBlock[] }) {
+function PhaseBody({ blocks, fase }: { blocks: SectionBlock[]; fase: number }) {
   if (blocks.length === 0) return null;
 
   return (
@@ -93,9 +41,9 @@ function PhaseBody({ blocks }: { blocks: SectionBlock[] }) {
       {blocks.map((block, i) => {
         if (block.type === "list" && !block.ordered) {
           // Split items: task-list items get card treatment, the rest stay as prose
-          const allTaskItems = block.items.every((item) => isTaskItem(item.html));
+          const allTaskItems = block.items.every((item) => item.task);
           if (allTaskItems) {
-            return <TaskCardList key={i} list={block as ListBlock} />;
+            return <TaskCardList key={i} list={block as ListBlock} fase={fase} />;
           }
           // Mixed list or plain bullet list: full block as prose
           return (
@@ -118,20 +66,20 @@ function PhaseBody({ blocks }: { blocks: SectionBlock[] }) {
   );
 }
 
-function TaskCardList({ list }: { list: ListBlock }) {
+function TaskCardList({ list, fase }: { list: ListBlock; fase: number }) {
   return (
     <ul className="space-y-2">
       {list.items.map((item, i) => {
-        const cleanHtml = linkifyContacts(stripCheckbox(item.html));
+        const cleanHtml = linkifyContacts(item.html);
         return (
-          <li key={i} className="card p-3 sm:p-4 flex items-start gap-3">
+          <li key={i} id={passoId(fase, i)} className="card flex items-start gap-3 p-4 target:border-2 target:border-primary">
             <CheckCircle2
               size={20}
               className="flex-shrink-0 text-primary mt-0.5"
               aria-hidden
             />
             <div
-              className="flex-1 text-sm text-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline [&_strong]:font-semibold [&_code]:bg-muted [&_code]:px-1 [&_code]:rounded [&_code]:text-xs [&_code]:font-mono"
+              className="flex-1 text-foreground leading-relaxed [&_a]:text-primary-link [&_a]:underline [&_strong]:font-semibold [&_code]:bg-muted [&_code]:px-1 [&_code]:rounded [&_code]:text-xs [&_code]:font-mono"
               dangerouslySetInnerHTML={{ __html: cleanHtml }}
             />
           </li>

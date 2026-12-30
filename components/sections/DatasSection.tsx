@@ -28,7 +28,7 @@ export function DatasSection({ blocks }: { blocks: SectionBlock[] }) {
 
 function DatesTimeline({ table }: { table: TableBlock }) {
   return (
-    <ol className="relative border-l-2 border-primary/20 ml-3 space-y-3">
+    <ol className="relative border-l-2 border-pen ml-3 space-y-3">
       {table.rows.map((row, i) => (
         <li key={i} className="relative pl-6">
           <span
@@ -39,7 +39,7 @@ function DatesTimeline({ table }: { table: TableBlock }) {
           </span>
           <div className="card p-3 sm:p-4">
             <p
-              className="font-semibold text-sm text-foreground leading-snug"
+              className="font-bold text-foreground leading-snug"
               dangerouslySetInnerHTML={{ __html: linkifyContacts(row[0]?.html ?? "") }}
             />
             {row.length > 1 && (
@@ -47,7 +47,7 @@ function DatesTimeline({ table }: { table: TableBlock }) {
                 {row.slice(1).map((cell, ci) => {
                   const label = table.header[ci + 1]?.text;
                   return (
-                    <div key={ci} className="flex flex-wrap gap-x-1.5 text-xs">
+                    <div key={ci} className="flex flex-wrap gap-x-1.5 text-[15px]">
                       {label && <dt className="text-muted-foreground font-medium">{label}:</dt>}
                       <dd
                         className="text-foreground"

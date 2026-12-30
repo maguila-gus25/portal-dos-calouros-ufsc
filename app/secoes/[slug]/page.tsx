@@ -1,10 +1,11 @@
-import { ChevronLeft } from "lucide-react";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getSection, listSections, type Section } from "@/lib/content";
+import { getSection, listSections, SECTION_ROUTES, type Section } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
+import { Folha } from "@/components/Rabisco";
 import { SugerirCorrecao } from "@/components/SugerirCorrecao";
 import { breadcrumbSchema, SITE_NAME, absoluteUrl } from "@/lib/seo";
+import { rabiscoDaSecao } from "@/lib/rabiscos";
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { DatasSection } from "@/components/sections/DatasSection";
@@ -22,20 +23,9 @@ const SECTION_COMPONENTS: Record<string, (props: { section: Section }) => ReactE
   historias: ({ section }) => <HistoriasSection blocks={section.blocks} />,
 };
 
-/**
- * Seções que também têm uma rota dedicada e mais rica. Servir as duas URLs com
- * o mesmo texto dividia o sinal de busca entre elas (conteúdo duplicado), e as
- * duas estavam no sitemap. A rota dedicada é a canônica; esta redireciona.
- */
-const DEDICATED_ROUTES: Record<string, string> = {
-  faq: "/faq",
-  checklist: "/checklist",
-  mapa: "/mapa",
-};
-
 export function generateStaticParams() {
   return listSections()
-    .filter((s) => !(s.slug in DEDICATED_ROUTES))
+    .filter((s) => !(s.slug in SECTION_ROUTES))
     .map((s) => ({ slug: s.slug }));
 }
 
@@ -70,17 +60,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SectionPage({ params }: Props) {
   const { slug } = await params;
 
-  // Antes de DEDICATED_ROUTES: um slug como "constructor" acharia ali uma propriedade herdada.
+  // Antes de SECTION_ROUTES: um slug como "constructor" acharia ali uma propriedade herdada.
   const section = getSection(slug);
   if (!section) notFound();
 
-  const dedicated = DEDICATED_ROUTES[slug];
+  const dedicated = SECTION_ROUTES[slug];
   if (dedicated) permanentRedirect(dedicated);
 
   const DedicatedComponent = SECTION_COMPONENTS[slug];
 
   return (
-    <article className="space-y-4">
+    <article>
       <JsonLd
         schema={breadcrumbSchema([
           { name: "Início", path: "/" },
@@ -88,16 +78,11 @@ export default async function SectionPage({ params }: Props) {
         ])}
       />
 
-      <Link href="/" className="inline-flex items-center gap-1 text-sm text-primary-link hover:underline">
-        <ChevronLeft size={15} aria-hidden />
-        Voltar para o início
-      </Link>
+      <PageHero titulo={section.title} voltar={{ href: "/", label: "Início" }} rabisco={rabiscoDaSecao(slug)}>
+        <p>{section.description}</p>
+      </PageHero>
 
-      <header className="card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold leading-snug">{section.title}</h1>
-        <p className="text-muted-foreground mt-1">{section.description}</p>
-      </header>
-
+      <Folha className="space-y-6">
       {DedicatedComponent ? (
         <DedicatedComponent section={section} />
       ) : (
@@ -110,6 +95,7 @@ export default async function SectionPage({ params }: Props) {
       )}
 
       <SugerirCorrecao titulo={section.title} caminho={`/secoes/${slug}`} />
+      </Folha>
     </article>
   );
 }

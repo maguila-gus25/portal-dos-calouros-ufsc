@@ -1,5 +1,5 @@
 /**
- * Gera ícones PWA PNG placeholder (cor sólida #1877F2).
+ * Gera ícones PWA PNG placeholder (cor sólida #003893).
  * Usa apenas builtins do Node — sem dependências externas.
  *
  * Uso: node scripts/generate-icons-minimal.mjs
@@ -56,7 +56,7 @@ function solidPNG(size, r, g, b) {
 }
 
 for (const size of [192, 512]) {
-  const png = solidPNG(size, 0x18, 0x77, 0xf2);
+  const png = solidPNG(size, 0x00, 0x38, 0x93);
   writeFileSync(join(outDir, `icon-${size}.png`), png);
   console.log(`Criado: icon-${size}.png (${png.length} bytes)`);
 }
