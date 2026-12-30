@@ -94,7 +94,7 @@ termo.
 Para passar, você precisa das duas coisas:
 
 - **Nota final 6,0 ou mais.** Estágios, internato e atividades parecidas podem exigir 7,0.
-- **Frequência de 75% ou mais.** Disciplinas de laboratório e estágios podem exigir mais.
+- **Frequência de 75% ou mais**, salvo falta justificada. Disciplinas de laboratório e estágios podem exigir mais.
 
 Se a sua média ficar entre 3,0 e 5,5 e a frequência for suficiente, você tem direito a uma **prova de recuperação** no
 fim do semestre. Vale a maior nota entre a média e a recuperação. Em geral, não há recuperação em estágio, em TCC e em
@@ -273,12 +273,16 @@ O atestado médico **justifica** a falta. Também são aceitos, com comprovaçã
 ao médico, a representação estudantil e outras situações excepcionais que o Colegiado do Curso validar. Mas justificar
 não quer dizer abono automático: combine com o professor a reposição do que você perdeu.
 
+**Cuidado com atestados curtos:** o regulamento também diz que afastamentos de menos de 3 semanas entram no limite de
+faltas. Não conte com eles para passar dos 25%, e confirme com a coordenação como o seu caso será tratado.
+
 - **Perdeu uma prova por força maior?** Peça outra ao professor em até **3 dias úteis** depois que o impedimento
   acabar, com os comprovantes.
-- **Vai ficar 3 semanas ou mais afastado?** Veja com a coordenação o **regime domiciliar**, em que você faz as atividades
-  de casa. O prazo é de **5 dias úteis** a partir da data de afastamento que está no atestado.
+- **Vai ficar 3 semanas ou mais afastado?** Em casos como problema de saúde ou gestação de risco, você pode pedir à
+  coordenação o **regime domiciliar** e fazer as atividades de casa. O prazo é de **5 dias úteis** a partir da data de
+  afastamento que está no atestado. Não vale para aulas práticas, como laboratório, nem para estágio.
 
-> Fonte: [Resolução Normativa nº 227/2026/CUn](https://conselhouniversitario.paginas.ufsc.br/files/2012/10/RN_227_Revis%C3%A3o-da-Resolu%C3%A7%C3%A3o-017.pdf), arts. 107, 114 e 117 a 120, e
+> Fonte: [Resolução Normativa nº 227/2026/CUn](https://conselhouniversitario.paginas.ufsc.br/files/2012/10/RN_227_Revis%C3%A3o-da-Resolu%C3%A7%C3%A3o-017.pdf), arts. 107, 114, 117 a 120 e 122, e
 > [Manual do Estudante da PROGRAD](https://preg.paginas.ufsc.br/files/2026/08/Manual-do-Estudante-ebook-A5_1.pdf).
 
 ---
