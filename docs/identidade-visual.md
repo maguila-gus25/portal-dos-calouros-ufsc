@@ -177,31 +177,15 @@ acessibilidade.
 
 ## Tipografia
 
-**Nota sobre divergência doc vs. implementação:** o documento original especificava
-"fontes de sistema sem CDN". A implementação atual carrega **duas fontes via Google
-Fonts CDN**: Inter (corpo) e Poppins (headings). Isso é uma divergência intencional
-adotada no desenvolvimento — melhora a hierarquia visual, mas adiciona uma dependência
-de rede externa e pode causar FOUT (flash of unstyled text) em conexões lentas.
-
-**Decisão de design documentada:**
-- Manter Inter + Poppins via Google Fonts enquanto o portal estiver em crescimento.
-- Avaliar migração para `next/font` (Google Fonts com auto-otimização do Next.js,
-  zero FOUT, sem request extra) quando o projeto atingir maturidade de produção.
-- A diretiva `display=swap` já está aplicada na import URL em `globals.css`, o que
-  minimiza o impacto de FOUT.
-
-```
-/* globals.css — linha 1 */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700
-             &family=Poppins:wght@600;700;800&display=swap');
-```
+A única fonte carregada é a **Inter**, pelo `next/font` em `app/layout.tsx`. O Next.js a serve do próprio site,
+sem pedido a CDN externa. O `tailwind.config.ts` usa as fontes do sistema como reserva.
 
 Hierarquia tipográfica:
 
 | Elemento | Família | Peso | Tamanho aproximado |
 |----------|---------|------|--------------------|
-| H1 (heading) | Poppins | 700–800 | 24–48px (varia por contexto) |
-| H2 | Poppins | 700 | 20px |
+| H1 (heading) | Inter | 700–800 | 24–48px (varia por contexto) |
+| H2 | Inter | 700 | 20px |
 | H3 | Inter / system-ui | 600 | 16px |
 | Corpo | Inter / system-ui | 400 | 16px |
 | Legenda / badge | Inter / system-ui | 500 | 12–14px |
