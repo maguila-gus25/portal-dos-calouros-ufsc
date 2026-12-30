@@ -110,7 +110,8 @@ Trimestres de 2027: _A preencher_. A resolução de 2027 não traz as datas da g
 ## Prazos que o calouro esquece (e não devia)
 
 - **Matrícula em disciplinas:** perder o prazo pode te deixar sem cadeira no semestre.
-- **Trancamento no prazo certo:** trancar depois do limite conta como reprovação.
+- **Trancamento no prazo certo:** depois do limite, só com aprovação do Colegiado do Curso. E calouro no primeiro
+  semestre só tranca em caso excepcional ([entenda](faq.md)).
 - **Cadastro/renovação PRAE (bolsas/auxílios):** janela curta no início do semestre.
 
 ## Dica

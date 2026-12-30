@@ -48,55 +48,63 @@ na fonte oficial: <https://dae.ufsc.br/calendario-academico-de-graduacao/>
 
 ---
 
-### Posso trancar uma disciplina depois de começar o semestre?
+### Posso cancelar uma disciplina depois de começar o semestre?
 
-Sim, mas existe um prazo. Depois desse prazo, o trancamento não é mais possível e
-a ausência vira reprovação por frequência.
+Sim, na primeira semana de aula. O pedido vai para a coordenação do curso até:
 
-O último dia para pedir o **cancelamento de uma disciplina** à coordenação é **05/03/2027** em 2027.1 e
-**06/08/2027** em 2027.2. Não confunda com o trancamento do semestre inteiro.
+- **2027.1:** **05/03/2027**
+- **2027.2:** **06/08/2027**
 
-Os prazos de **trancamento de matrícula no semestre** (trancamento geral) são:
-- **2027.1:** até **14/04/2027**
-- **2027.2:** até **15/09/2027**
+Você precisa continuar com a carga horária mínima do seu curso. Depois do prazo, a coordenação ainda pode
+analisar casos excepcionais, conforme as regras do curso.
 
-Depois dessas datas, não é possível mais trancar. Veja mais em
-[Datas importantes](datas-importantes.md).
+Cancelar uma disciplina é diferente de trancar o curso, que para todas as disciplinas de uma vez.
+
+> Fonte: [Resolução Normativa nº 227/2026/CUn](https://conselhouniversitario.paginas.ufsc.br/files/2012/10/RN_227_Revis%C3%A3o-da-Resolu%C3%A7%C3%A3o-017.pdf), art. 95, e
+> [Manual do Estudante da PROGRAD](https://preg.paginas.ufsc.br/files/2026/08/Manual-do-Estudante-ebook-A5_1.pdf).
 
 ---
 
 ### O que é e como funciona o trancamento de semestre?
 
-Trancar o semestre significa suspender temporariamente sua matrícula por um período
-inteiro — você não cursa nenhuma disciplina naquele semestre, mas mantém seu vínculo
-com a UFSC.
+Trancar é interromper os estudos por um tempo sem perder a vaga. Você não cursa nenhuma disciplina no período.
 
-O trancamento é feito pelo CAGR dentro do prazo estabelecido no calendário acadêmico
-(ver [Datas importantes](datas-importantes.md)). Há um limite de semestres que
-podem ser trancados ao longo do curso — consulte sua coordenação para saber quantos
-você tem disponíveis.
+**Calouro, atenção:** no semestre em que você entra, o trancamento só é aceito em caso excepcional, por força maior e
+com justificativa apresentada à coordenação.
 
-> Fonte: <https://cagr.sistemas.ufsc.br/> e coordenação do seu curso
-> (ver [Coordenações](coordenacoes.md)).
+- **Onde pedir:** na coordenação do seu curso (ver [Coordenações](coordenacoes.md)).
+- **Prazo:** 45 dias corridos do início do semestre. Em 2027, até **14/04** (2027.1) e até **15/09** (2027.2).
+- **Depois do prazo:** só com aprovação do Colegiado do Curso.
+- **O que pedem:** não ter débito com a Biblioteca, entre outras exigências. Confirme a lista com a coordenação.
+- **Limite:** 4 semestres no curso todo, seguidos ou não. Eles não contam no prazo máximo para se formar.
+
+Não deixe a matrícula passar em branco: quem não renova nem tranca no prazo é considerado em abandono de curso e
+perde o vínculo com a UFSC.
+
+> Fonte: [Resolução Normativa nº 227/2026/CUn](https://conselhouniversitario.paginas.ufsc.br/files/2012/10/RN_227_Revis%C3%A3o-da-Resolu%C3%A7%C3%A3o-017.pdf), arts. 94 e 96, e
+> [Manual do Estudante da PROGRAD](https://preg.paginas.ufsc.br/files/2026/08/Manual-do-Estudante-ebook-A5_1.pdf).
 
 ---
 
-### O que é DP (Dependência) e como fico de DP?
+### O que acontece se eu reprovar em uma disciplina (a "DP")?
 
-DP é quando você reprova em uma disciplina mas mantém frequência suficiente para
-ter direito a cursá-la novamente no próximo semestre em que ela for oferecida.
-O conceito de "dependência" indica que você ainda deve aquela disciplina no currículo.
+"DP", ou dependência, é como muita gente chama uma disciplina que ficou para trás. O regulamento da UFSC não usa esse
+termo.
 
-Você fica de DP quando:
-- Tira nota abaixo do mínimo exigido para aprovação **mas** comparece a pelo menos
-  75% das aulas (ou seja, não reprova por falta).
+Para passar, você precisa das duas coisas:
 
-Se reprovar por frequência (faltas acima de 25%), a situação é diferente — você
-também precisa cursar novamente, mas sem o benefício de algumas progressões que
-o DP pode trazer dependendo do curso.
+- **Nota final 6,0 ou mais.** Estágios, internato e atividades parecidas podem exigir 7,0.
+- **Frequência de 75% ou mais.** Disciplinas de laboratório e estágios podem exigir mais.
 
-Para entender as regras do seu curso específico, consulte sua coordenação
-(ver [Coordenações](coordenacoes.md)).
+Se a sua média ficar entre 3,0 e 5,5 e a frequência for suficiente, você tem direito a uma **prova de recuperação** no
+fim do semestre. Vale a maior nota entre a média e a recuperação. Em geral, não há recuperação em estágio, em TCC e em
+disciplinas com 25% ou mais de parte prática ou de extensão.
+
+Reprovou em uma disciplina obrigatória? Ela continua faltando para você se formar, e pode travar outras que a têm como
+pré-requisito. Fale com a coordenação para replanejar a grade (ver [Coordenações](coordenacoes.md)).
+
+> Fonte: [Resolução Normativa nº 227/2026/CUn](https://conselhouniversitario.paginas.ufsc.br/files/2012/10/RN_227_Revis%C3%A3o-da-Resolu%C3%A7%C3%A3o-017.pdf), arts. 93 e 107 a 110, e
+> [Manual do Estudante da PROGRAD](https://preg.paginas.ufsc.br/files/2026/08/Manual-do-Estudante-ebook-A5_1.pdf).
 
 ---
 
@@ -258,17 +266,20 @@ atendimento. Consulte os contatos em [Coordenações](coordenacoes.md).
 
 ### Preciso de atestado médico para faltar? Quantas faltas posso ter?
 
-O limite de faltas na UFSC é de **25% da carga horária de cada disciplina**. Se
-você ultrapassar esse limite, reprova por frequência independentemente da nota.
+Você precisa de pelo menos **75% de frequência** em cada disciplina. Abaixo disso, sem justificativa, reprova por
+frequência, seja qual for a nota.
 
-Sobre atestado médico: a apresentação de atestado **não garante abono automático
-de falta** na UFSC — a política varia conforme o professor e a situação. Há casos
-específicos previstos na regulamentação (como internação hospitalar ou doença
-infecciosa) em que a coordenação pode analisar. Em caso de ausências prolongadas
-por motivo de saúde, procure a coordenação do seu curso o quanto antes.
+O atestado médico **justifica** a falta. Também são aceitos, com comprovação, o acompanhamento de filho menor de idade
+ao médico, a representação estudantil e outras situações excepcionais que o Colegiado do Curso validar. Mas justificar
+não quer dizer abono automático: combine com o professor a reposição do que você perdeu.
 
-> Fonte: Regulamento dos Cursos de Graduação da UFSC — consulte sua coordenação
-> para os detalhes aplicáveis ao seu caso (ver [Coordenações](coordenacoes.md)).
+- **Perdeu uma prova por força maior?** Peça outra ao professor em até **3 dias úteis** depois que o impedimento
+  acabar, com os comprovantes.
+- **Vai ficar 3 semanas ou mais afastado?** Veja com a coordenação o **regime domiciliar**, em que você faz as atividades
+  de casa. O prazo é de **5 dias úteis** a partir da data de afastamento que está no atestado.
+
+> Fonte: [Resolução Normativa nº 227/2026/CUn](https://conselhouniversitario.paginas.ufsc.br/files/2012/10/RN_227_Revis%C3%A3o-da-Resolu%C3%A7%C3%A3o-017.pdf), arts. 107, 114 e 117 a 120, e
+> [Manual do Estudante da PROGRAD](https://preg.paginas.ufsc.br/files/2026/08/Manual-do-Estudante-ebook-A5_1.pdf).
 
 ---
 
