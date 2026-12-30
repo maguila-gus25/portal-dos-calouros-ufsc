@@ -24,6 +24,14 @@
       "source": "mastepanoski/claude-skills",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "computedHash": "77b975e324b7d5d523d77ed2865c40c96e9175da189f3585ed8adbacb76dfd31",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "principle-attack-the-premise": {
       "commit": "01a302959b3b1645687ed8692d24945daf7b031a",
       "computedHash": "745ac4814ee1d479ddf0e8291403a80f5f1a503ed0481e4f881b0db1c427507c",
