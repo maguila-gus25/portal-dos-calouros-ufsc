@@ -7,7 +7,12 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 - **Formato das histórias:** _Como **<persona>**, quero **<objetivo>**, para **<benefício>**._
 - **Prioridade (MoSCoW):** 🔴 Must · 🟠 Should · 🟡 Could · ⚪ Won't (agora)
 - **Estimativa (tamanho):** 🟢 P (pequeno) · 🟡 M (médio) · 🔴 G (grande)
-- **Status:** ⬜ A fazer · 🚧 Em andamento · ✅ Feito
+- **Status:** ⬜ A fazer · 🚧 Em andamento · ✅ Feito · ❌ Descartado
+
+> **Triagem de dezembro/2026:** o mantenedor descartou todas as histórias que estavam em aberto. Banco, login,
+> moderação, blog, avaliação de professores, simulador de grade e monetização saem do plano. A numeração e os
+> critérios de aceite ficam como histórico. Para retomar uma delas, abra uma história nova. O formulário de
+> histórias por issue continua valendo.
 
 ## Personas
 
@@ -33,11 +38,11 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 | E6 | Confiabilidade e manutenção | Manter dados atualizados e corretos | contínuo |
 | E7 | Expansão para outros centros | Replicar para CSE, CCS, CFH… | v2 |
 | E8 | Plataforma Next.js 15 | App web full-stack Next.js 15 App Router na Vercel (ver [arquitetura](arquitetura.md)) | v1 ✅ |
-| E9 | Avaliação de professores | Alunos avaliam professores/disciplinas (moderado) | futuro |
-| E10 | Simulador de grade | Montar grade de horários (tipo MatrUFSC) | futuro |
-| E11 | Blog + comentários | Conteúdo editorial e interação | futuro |
-| E12 | Monetização por divulgação | Anúncios/parcerias claramente marcados | futuro |
-| E13 | Autenticação e moderação | Login leve + painel de moderação para conteúdo dinâmico | v2 |
+| E9 | Avaliação de professores | Alunos avaliam professores/disciplinas (moderado) | descartado |
+| E10 | Simulador de grade | Montar grade de horários (tipo MatrUFSC) | descartado |
+| E11 | Blog + comentários | Conteúdo editorial e interação | descartado |
+| E12 | Monetização por divulgação | Anúncios/parcerias claramente marcados | descartado |
+| E13 | Autenticação e moderação | Login leve + painel de moderação para conteúdo dinâmico | descartado |
 | E14 | Navegação por centro | Reestruturar header, home e rotas para hierarquia real por centro | v1.9 |
 
 ---
@@ -63,9 +68,9 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 
 | ID | Prioridade | Tam. | Status | História |
 |----|-----------|------|--------|----------|
-| B-08 | 🟠 Should | 🔴 G | 🚧 | Como **calouro**, quero **uma ficha só do meu curso** (coordenação, CA, atlética, dicas), para **ter tudo num lugar**. **Estado agosto/2026 (pós-Sprint 28):** 112 fichas publicadas (todos os 13 centros). CTC ✅ · CCA ✅ · CSE ✅ · CCS ✅ (coordenadores Sprint 27) · CTJ ✅ (atlética/CA/EJ Sprint 26) · CTS ✅ (coordenadores/atlética/CA/EJ Sprint 26) · CCJ ✅ (coordenação Sprint 27) · CCB ✅ (coordenadora Daniela De Toni + EJ Simbiosis — Sprint 28) · CED ✅ (coordenadores dos 4 cursos + duração Pedagogia — Sprint 28) · CDS ✅ (CAEF Instagram — Sprint 28). CFH: coordenadores sistematicamente `~` (não publicados em fontes verificadas — padrão estabelecido Sprint 21). CFM: alguns campos `_A preencher_` (duração contraditória entre fontes). CCE: maioria completa; alguns campos de atendimento `_A preencher_`. **Sprint 29 (auditoria completa dos ~460 campos `_A preencher_`):** re-verificados todos os campos; preenchidos os localizáveis com fonte (coordenadores CFH — Geografia/História/Antropologia, com correção de nome desatualizado em Geografia; atlética AAAPsiU; e-mail Ciências Sociais; SEMAQUI/CCA; CALICO+CASIN; valor RU; salas Química/Meteorologia/Odontologia). Restante confirmado como estruturalmente bloqueado: coordenadores não publicados (CFH/CFM), e-mails anti-spam por imagem (CTJ/CCJ), atléticas/EJ inexistentes. **Limitação:** WebFetch bloqueado para `*.ufsc.br` na sessão — verificação via WebSearch. Dicas de veterano e "onde estudar" aguardam submissões reais (B-10, B-13 — bloqueados). |
+| B-08 | 🟠 Should | 🔴 G | ❌ | Como **calouro**, quero **uma ficha só do meu curso** (coordenação, CA, atlética, dicas), para **ter tudo num lugar**. **Estado agosto/2026 (pós-Sprint 28):** 71 fichas publicadas (todos os 13 centros). CTC ✅ · CCA ✅ · CSE ✅ · CCS ✅ (coordenadores Sprint 27) · CTJ ✅ (atlética/CA/EJ Sprint 26) · CTS ✅ (coordenadores/atlética/CA/EJ Sprint 26) · CCJ ✅ (coordenação Sprint 27) · CCB ✅ (coordenadora Daniela De Toni + EJ Simbiosis — Sprint 28) · CED ✅ (coordenadores dos 4 cursos + duração Pedagogia — Sprint 28) · CDS ✅ (CAEF Instagram — Sprint 28). CFH: coordenadores sistematicamente `~` (não publicados em fontes verificadas — padrão estabelecido Sprint 21). CFM: alguns campos `_A preencher_` (duração contraditória entre fontes). CCE: maioria completa; alguns campos de atendimento `_A preencher_`. **Sprint 29 (auditoria completa dos ~460 campos `_A preencher_`):** re-verificados todos os campos; preenchidos os localizáveis com fonte (coordenadores CFH — Geografia/História/Antropologia, com correção de nome desatualizado em Geografia; atlética AAAPsiU; e-mail Ciências Sociais; SEMAQUI/CCA; CALICO+CASIN; valor RU; salas Química/Meteorologia/Odontologia). Restante confirmado como estruturalmente bloqueado: coordenadores não publicados (CFH/CFM), e-mails anti-spam por imagem (CTJ/CCJ), atléticas/EJ inexistentes. **Limitação:** WebFetch bloqueado para `*.ufsc.br` na sessão — verificação via WebSearch. Dicas de veterano e "onde estudar" aguardam submissões reais (B-10, B-13 — bloqueados). |
 | B-09 | 🟠 Should | 🟡 M | ✅ | Como **mantenedor**, quero **gerar as 13 fichas a partir do modelo**, para **padronizar o conteúdo**. |
-| B-10 | 🟡 Could | 🟡 M | ⬜ | Como **veterano**, quero **adicionar dicas de veterano por disciplina** na ficha, para **ajudar quem chega**. |
+| B-10 | 🟡 Could | 🟡 M | ❌ | Como **veterano**, quero **adicionar dicas de veterano por disciplina** na ficha, para **ajudar quem chega**. |
 
 ### E3 — Vida universitária
 
@@ -73,7 +78,7 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 |----|-----------|------|--------|----------|
 | B-11 | 🟠 Should | 🟡 M | ✅ | Como **calouro**, quero **saber as atléticas e festas do meu curso**, para **entrar na vida universitária**. 9 atléticas do CTC + festas tradicionais preenchidas. |
 | B-12 | 🟡 Could | 🟢 P | ✅ | Como **calouro**, quero **os perfis oficiais e estudantis para seguir**, para **me manter informado**. PRAE/RU/CTC/PROAFE + CAs confirmados. |
-| B-13 | 🟠 Should | 🟡 M | ⬜ | Como **calouro**, quero **ler histórias de veteranos**, para **me sentir menos perdido**. Bloqueado: nenhuma submissão real via `historia-veterano.yml` confirmada ainda; não entra no sprint sem ao menos 2 histórias reais aprovadas via PR. |
+| B-13 | 🟠 Should | 🟡 M | ❌ | Como **calouro**, quero **ler histórias de veteranos**, para **me sentir menos perdido**. Bloqueado: nenhuma submissão real via `historia-veterano.yml` confirmada ainda; não entra no sprint sem ao menos 2 histórias reais aprovadas via PR. |
 | B-14 | 🟡 Could | 🟡 M | ✅ | Como **veterano**, quero **um jeito simples de enviar minha história** (formulário/PR), para **contribuir**. Issue template `historia-veterano.yml` criado; link direto em `historias-e-feedbacks.md` e `CONTRIBUTING.md`. |
 
 ### E4 — Site/web app (substituído pela plataforma React + Python — ver E8)
@@ -106,13 +111,13 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 | B-34 | 🟠 Should | 🟢 P | ✅ | Como **calouro**, quero **o endpoint e a UI de busca** (`/api/search` + página `/busca`), para **achar rápido**. |
 | B-35 | 🔴 Must | 🟢 P | ✅ | Como **usuário**, quero **o rodapé fixo "não é site oficial da UFSC"**, para **não confundir com a instituição**. |
 | B-36 | 🟠 Should | 🟢 P | ✅ | Como **mantenedor**, quero **deploy automático na Vercel**, para **publicar a cada push**. `vercel.json` + `outputFileTracingIncludes` configurados; deploy ativo. |
-| B-37 | 🟠 Should | 🔴 G | ⬜ | Como **calouro**, quero **enviar histórias/feedback pelo site** (formulário + banco + moderação), para **contribuir sem precisar do GitHub** (v1.1). Requer Prisma + Postgres no Next.js. |
+| B-37 | 🟠 Should | 🔴 G | ❌ | Como **calouro**, quero **enviar histórias/feedback pelo site** (formulário + banco + moderação), para **contribuir sem precisar do GitHub** (v1.1). Requer Prisma + Postgres no Next.js. |
 | B-38 | 🟡 Could | 🟢 P | ✅ | Como **mantenedor**, quero **aplicar a [identidade visual](identidade-visual.md)** (cores, fontes, logo), para **dar cara ao portal**. |
 | B-46 | 🔴 Must | 🟢 P | ✅ | Como **mantenedor**, quero **atualizar CLAUDE.md e arquitetura.md para Next.js 15**, para **manter a documentação técnica fiel ao código real**. CLAUDE.md reescrito; arquitetura.md com diagrama, tabela de stack, estrutura de pastas e ADR-8 atualizados. |
 | B-47 | 🟠 Should | 🟡 M | ✅ | Como **calouro que busca no Google**, quero **o portal bem indexado** (meta tags dinâmicas, OG image, `sitemap.xml`, `robots.txt`), para **encontrar a informação fácil**. `app/sitemap.ts`, `app/robots.ts` criados; `generateMetadata` com `description` + `openGraph` em todas as páginas. **Fechou sem a OG image**, que constava no escopo — separada em **B-80**. **Pós-#74:** `metadataBase`, `canonical` em todas as rotas, `twitter:card`, JSON-LD (`Organization`, `WebSite`, `FAQPage`, `Course`, `BreadcrumbList`) e fix de conteúdo duplicado (`/secoes/{faq,checklist,mapa}` → 308). |
 | B-48 | 🟡 Could | 🟢 P | ✅ | Como **calouro**, quero **instalar o portal no celular como app** (PWA — `manifest.json`, ícone 192/512, `theme-color`), para **acessar offline e sem abrir o navegador**. `public/manifest.json` com name/short_name/start_url/display/background_color/theme_color/#1877F2/icons 192+512; ícones SVG placeholder geométrico na cor primária em `public/icons/`; script `generate_icons.py` para PNGs; `manifest` e `viewport.themeColor` via metadata API do Next.js 15 em `app/layout.tsx`. |
 | B-49 | 🟠 Should | 🟡 M | ✅ | Como **calouro com deficiência visual**, quero **navegar o portal com leitor de tela e teclado** (audit WCAG AA — contrastes, alt texts, focus rings, landmarks), para **ter acesso igualitário**. `ink.secondary` → `#4B5563` (7.6:1); `brand.blueButton` → `#1565C0` para botões; skip link; foco visível; text-shadow no hero; badge info color; aria-hidden/aria-label em componentes. |
-| B-50 | 🟠 Should | 🔴 G | ⬜ | Como **mantenedor**, quero **banco de dados no Next.js** (Prisma + SQLite em dev → Postgres em prod), para **persistir histórias, feedback e future features dinâmicas** (pré-requisito de B-37). Aguarda co-planejamento com B-37 + E13 (auth + moderação) no mesmo sprint para ter caso de uso visível ao calouro. |
+| B-50 | 🟠 Should | 🔴 G | ❌ | Como **mantenedor**, quero **banco de dados no Next.js** (Prisma + SQLite em dev → Postgres em prod), para **persistir histórias, feedback e future features dinâmicas** (pré-requisito de B-37). Aguarda co-planejamento com B-37 + E13 (auth + moderação) no mesmo sprint para ter caso de uso visível ao calouro. |
 | B-51 | 🟡 Could | 🟢 P | ✅ | Como **mantenedor**, quero **analytics de privacidade** (Vercel Analytics ou Plausible), para **entender quais seções os calouros mais acessam sem rastrear pessoalmente**. `@vercel/analytics` instalado; `<Analytics />` inserido em `app/layout.tsx` após `{children}`; nota de privacidade no `Footer.tsx`: "Usamos Vercel Analytics para contar visitas sem armazenar dados pessoais.". Sem cookies de rastreio. |
 | B-73 | 🟠 Should | 🔴 G | ✅ | Como **calouro**, quero **que as páginas de seção tenham UI adequada ao tipo de dado** (não markdown renderizado cru), para **consumir a informação mais rápido no celular**. (issue #48) **Sprint 17:** links, datas, ru. **Sprint 18:** instagrams, historias. **Sprint 22:** faq (cards Q&A), checklist (cards com ícone de check por fase), mapa (card CTA → /mapa + prose). Todas as 8 seções com componente dedicado — B-73 ✅ fechado. |
 | B-78 | 🟡 Could | 🟢 P | ✅ | Como **calouro com deficiência visual usando o modo escuro**, quero **que os botões azuis tenham contraste suficiente**, para **ler o texto sobre eles**. (dívida técnica do ui-ux-review) **Sprint 18:** token `--primary-button` — dark `217 91% 45%` → branco 6.00:1 (AA); modo claro inalterado; ratios em `docs/identidade-visual.md`. |
@@ -120,34 +125,34 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 | B-80 | 🟠 Should | 🟢 P | ✅ | Como **calouro que manda o portal no grupo do WhatsApp**, quero **que o link apareça com imagem de preview**, para **os colegas entenderem o que é antes de clicar**. `openGraph.images` não está definido, então o link sai sem cartão visual no WhatsApp, Discord e Twitter. Era parte do escopo original do B-47, que fechou sem entregar esta metade. Gerar via `app/opengraph-image.tsx` (`ImageResponse`, 1200×630) — sem brasão ou logotipo oficial da UFSC. **Sprint 30:** `app/opengraph-image.tsx` (`ImageResponse`, 1200×630, fonte padrão do Satori, sem `fetch` de fonte em build). Cartão com o símbolo do portal, título, subtítulo e a linha *"Projeto independente. Não é um site oficial da UFSC."*. Seis páginas (`/faq`, `/checklist`, `/mapa`, `/secoes/[slug]`, `/cursos/[slug]`, `/centros/[slug]`) definiam `openGraph` próprio **sem** `images`, o que substituía integralmente o herdado do layout e descartava a imagem — corrigido para herdar. `og:image` absoluto (via `metadataBase`) confirmado no HTML gerado. **B-47 finalmente completo.** |
 | B-84 | 🟠 Should | 🟢 P | ✅ | Como **calouro**, quero **que a busca também encontre centros de ensino** (ex.: buscar "CCA" ou "Agronomia" retorna a página do centro, não só cursos e seções), para **achar rápido onde estão as coordenações e atléticas de outro centro sem saber de antemão a URL `/centros/<slug>`**. **Grooming Sprint 31 (confirmado lendo o código):** `search()` em `lib/content.ts` hoje varre apenas o `SLUG_MAP` (seções) e `docs/cursos/` — nunca `docs/centros/`, então os 13 centros publicados (B-60) são invisíveis pra busca. `SearchResult["type"]` precisa aceitar `"centro"`; `components/SearchResults.tsx` precisa mapear o novo tipo para `href="/centros/<slug>"` e um badge "Centro". Cobrir com um teste novo em `tests/content.test.ts` (buscar por um centro existente retorna resultado do tipo certo). Sprint-ready: zero dependência de banco/auth/submissão. **Sprint 31:** `SearchResult["type"]` aceita `"centro"`; `search()` varre `docs/centros/` espelhando 1:1 o laço de cursos (mesmo critério de match, mesmo `snippet()`, mesma proteção por `safeMatter()`). `SearchResults.tsx` mapeia o tipo novo para `/centros/<slug>` + badge "Centro"; o ternário por tipo virou dois `switch` sem `default`, então um tipo novo passa a quebrar o build em vez de cair num fallback silencioso. 3 testes unitários novos + 1 e2e. |
 
-### E9 — Avaliação de professores (futuro)
+### E9 — Avaliação de professores (descartado)
 
 | ID | Prioridade | Tam. | Status | História |
 |----|-----------|------|--------|----------|
-| B-39 | 🟡 Could | 🔴 G | ⬜ | Como **calouro**, quero **ver e deixar avaliações de professores/disciplinas**, para **escolher melhor minhas matérias**. |
-| B-40 | 🔴 Must (do épico) | 🟡 M | ⬜ | Como **mantenedor**, quero **moderação e termos de uso** nas avaliações, para **evitar difamação**. |
+| B-39 | 🟡 Could | 🔴 G | ❌ | Como **calouro**, quero **ver e deixar avaliações de professores/disciplinas**, para **escolher melhor minhas matérias**. |
+| B-40 | 🔴 Must (do épico) | 🟡 M | ❌ | Como **mantenedor**, quero **moderação e termos de uso** nas avaliações, para **evitar difamação**. |
 
-### E10 — Simulador de grade (futuro)
-
-| ID | Prioridade | Tam. | Status | História |
-|----|-----------|------|--------|----------|
-| B-41 | 🟡 Could | 🔴 G | ⬜ | Como **calouro**, quero **montar minha grade de horários** (tipo MatrUFSC), para **planejar o semestre**. |
-| B-42 | 🔴 Must (do épico) | 🟡 M | ⬜ | Como **mantenedor**, quero **uma fonte sustentável de dados de turmas/horários** (CAGR), para **alimentar o simulador**. |
-
-### E11 — Blog + comentários (futuro)
+### E10 — Simulador de grade (descartado)
 
 | ID | Prioridade | Tam. | Status | História |
 |----|-----------|------|--------|----------|
-| B-43 | 🟡 Could | 🟡 M | ⬜ | Como **calouro**, quero **ler um blog** com dicas e novidades, para **me manter por dentro**. |
-| B-44 | 🟡 Could | 🟡 M | ⬜ | Como **calouro**, quero **comentar** (moderado, com login leve), para **interagir**. |
+| B-41 | 🟡 Could | 🔴 G | ❌ | Como **calouro**, quero **montar minha grade de horários** (tipo MatrUFSC), para **planejar o semestre**. |
+| B-42 | 🔴 Must (do épico) | 🟡 M | ❌ | Como **mantenedor**, quero **uma fonte sustentável de dados de turmas/horários** (CAGR), para **alimentar o simulador**. |
 
-### E12 — Monetização por divulgação (futuro)
+### E11 — Blog + comentários (descartado)
 
 | ID | Prioridade | Tam. | Status | História |
 |----|-----------|------|--------|----------|
-| B-45 | 🟡 Could | 🟡 M | ⬜ | Como **mantenedor**, quero **espaços de divulgação/parceria** claramente marcados como publicidade, para **sustentar o projeto**. |
+| B-43 | 🟡 Could | 🟡 M | ❌ | Como **calouro**, quero **ler um blog** com dicas e novidades, para **me manter por dentro**. |
+| B-44 | 🟡 Could | 🟡 M | ❌ | Como **calouro**, quero **comentar** (moderado, com login leve), para **interagir**. |
 
-### E13 — Autenticação e moderação (v2)
+### E12 — Monetização por divulgação (descartado)
+
+| ID | Prioridade | Tam. | Status | História |
+|----|-----------|------|--------|----------|
+| B-45 | 🟡 Could | 🟡 M | ❌ | Como **mantenedor**, quero **espaços de divulgação/parceria** claramente marcados como publicidade, para **sustentar o projeto**. |
+
+### E13 — Autenticação e moderação (descartado)
 
 > Pré-requisito técnico de B-37 (envio de histórias), B-39 (avaliações) e B-44
 > (comentários). A v1 não tem login; quando conteúdo dinâmico entrar, auth leve
@@ -155,10 +160,10 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 
 | ID | Prioridade | Tam. | Status | História |
 |----|-----------|------|--------|----------|
-| B-56 | 🟠 Should | 🔴 G | ⬜ | Como **calouro**, quero **fazer login com minha conta Google** (OAuth2), para **submeter histórias e avaliações com identidade verificável** e reduzir spam. |
-| B-57 | 🔴 Must (do épico) | 🟡 M | ⬜ | Como **moderador**, quero **um painel simples** (lista de pendentes + botões aprovar/rejeitar), para **revisar histórias e feedbacks antes de publicar** sem precisar editar o banco direto. |
-| B-58 | 🔴 Must (do épico) | 🟢 P | ⬜ | Como **mantenedor**, quero **regras de moderação documentadas** (o que aprova, o que rejeita, como tratar difamação), para **guiar moderadores voluntários com consistência**. |
-| B-59 | 🟡 Could | 🟢 P | ⬜ | Como **mantenedor**, quero **login alternativo via conta UFSC (IdUFSC/SAML)**, para **garantir que apenas estudantes da UFSC possam submeter conteúdo** (requer parceria ou integração com a SeTIC). |
+| B-56 | 🟠 Should | 🔴 G | ❌ | Como **calouro**, quero **fazer login com minha conta Google** (OAuth2), para **submeter histórias e avaliações com identidade verificável** e reduzir spam. |
+| B-57 | 🔴 Must (do épico) | 🟡 M | ❌ | Como **moderador**, quero **um painel simples** (lista de pendentes + botões aprovar/rejeitar), para **revisar histórias e feedbacks antes de publicar** sem precisar editar o banco direto. |
+| B-58 | 🔴 Must (do épico) | 🟢 P | ❌ | Como **mantenedor**, quero **regras de moderação documentadas** (o que aprova, o que rejeita, como tratar difamação), para **guiar moderadores voluntários com consistência**. |
+| B-59 | 🟡 Could | 🟢 P | ❌ | Como **mantenedor**, quero **login alternativo via conta UFSC (IdUFSC/SAML)**, para **garantir que apenas estudantes da UFSC possam submeter conteúdo** (requer parceria ou integração com a SeTIC). |
 
 ### E5 — Contribuição e governança
 
@@ -189,8 +194,8 @@ mostra as ondas (v0, v0.1…), este backlog detalha os itens.
 
 | ID | Prioridade | Tam. | Status | História |
 |----|-----------|------|--------|----------|
-| B-27 | ⚪ Won't (agora) | 🔴 G | ⬜ | Como **calouro de outro centro (CSE/CCS…)**, quero **as mesmas infos do meu centro**, para **me virar também**. |
-| B-28 | ⚪ Won't (agora) | 🟡 M | ⬜ | Como **mantenedor**, quero **um modelo de centro reutilizável**, para **replicar a estrutura**. |
+| B-27 | ⚪ Won't (agora) | 🔴 G | ✅ | Como **calouro de outro centro (CSE/CCS…)**, quero **as mesmas infos do meu centro**, para **me virar também**. Entregue pela B-60 e pela B-61. |
+| B-28 | ⚪ Won't (agora) | 🟡 M | ❌ | Como **mantenedor**, quero **um modelo de centro reutilizável**, para **replicar a estrutura**. |
 | B-60 | 🟠 Should | 🔴 G | ✅ | Como **calouro de qualquer centro da UFSC Florianópolis**, quero **conteúdo sobre meu centro** (coordenações, atléticas, links úteis), para **me virar no primeiro dia mesmo não sendo do CTC**. Cobre: CCE, CCS, CCJ, CFH, CFM, CCB, CSE, CCA (Itacorubi), CED, CDS (Centro de Desportos e Saúde), CA (Araranguá), CA (Joinville). **Sprint 13:** infra + CCA + CSE. **Sprint 14:** CCE e CCS. **Sprint 18:** CCJ (Direito), CFH (9 cursos) e CFM (5 cursos) publicados — 8 centros. **Sprint 22:** CCB publicado — 9 centros. **Sprint 23:** CED + CDS — 11 centros. **Sprint 24:** CTJ (Joinville, 8 cursos) e CTS (Araranguá, 5 cursos) — **13 centros. B-60 ✅ fechado.** |
 | B-61 | 🟠 Should | 🔴 G | ✅ | Como **calouro**, quero **fichas dos cursos de todos os centros da UFSC Florianópolis**, para **ter informações do meu curso independente do centro**. Seguir o mesmo modelo de `docs/cursos/<slug>.md` já usado no CTC. **Sprint 14:** 4 fichas do CCA. **Sprint 16:** 5 do CSE. **Sprint 18:** 6 do CCS. **Sprint 19:** 9 do CCE — 5 centros originais com fichas completas. **Sprint 20:** 5 fichas do CFM + Direito (CCJ). **Sprint 21:** 9 fichas do CFH (Psicologia, Filosofia, História, Antropologia, Ciências Sociais, Museologia, Geografia, Geologia, Licenciatura Intercultural Indígena) — **todos os 8 centros publicados agora têm fichas completas**. Total: 50 fichas. Nota: novos centros (CCB, CED, CDS…) precisarão de fichas próprias quando publicados — B-60. |
 | B-62 | 🟠 Should | 🟡 M | ✅ | Como **calouro**, quero **ver no mapa interativo os pontos de interesse de todos os centros da UFSC Florianópolis** — incluindo o CCA em Itacorubi (fora do campus Trindade) —, para **me localizar em qualquer parte dos campi**. 10 centros adicionados (CCE, CCS, CCJ, CFH, CFM, CCB, CSE, CED, CDS, CCA-Itacorubi) com coordenadas verificadas; `fitBounds` cobre os dois campi; label renomeado para "Centros Acadêmicos". |
@@ -338,10 +343,6 @@ função de `lib/content.ts` protegia a chamada, então **um único arquivo queb
    no CI (tester/debugger) — Should, P. Fecha a lacuna que o bug do Sprint 30
    deixou: hoje um PR de conteúdo quebrado mergeia sem o CI reclamar.
 6. **B-88** — Playwright cobre `/centros` e `/centros/[slug]` (tester) — Could, P.
-7. **B-37 + B-50 + E13** — formulário de histórias + banco + auth OAuth. **Requer
-   decisão do mantenedor**, não do Scrum Master: define custo de infra (Postgres),
-   política de moderação e LGPD. É o único caminho para destravar B-13, B-10 e a
-   cauda do B-08, que hoje bloqueiam ~460 campos e todo o épico de histórias.
 
 > **Sugestão de composição (não vinculante — decisão é do Scrum Master):** B-84 +
 > B-85 + B-87 + B-83 formam um sprint pequeno e coeso (todos P, frontend/conteúdo,
@@ -349,21 +350,6 @@ função de `lib/content.ts` protegia a chamada, então **um único arquivo queb
 > puramente de teste/CI e podem entrar juntos numa rodada de qualidade, ou serem
 > distribuídos entre sprints de conteúdo para não concentrar todo o sprint em
 > dívida técnica.
-
-**Radar (v2.0):**
-
-- **B-50** — banco de dados Next.js com Prisma + SQLite/Postgres (pré-requisito de B-37
-  e de qualquer feature dinâmica futura). Entrar no radar somente quando B-37 + E13
-  forem planejados juntos.
-- **B-13** — primeiras histórias de veteranos (desbloqueado assim que houver submissões
-  reais via `historia-veterano.yml`).
-
-**Horizonte (v2.0):**
-
-- **B-56 + B-57** — autenticação OAuth + painel de moderação (E13).
-- **B-39 + B-40** — avaliação de professores com moderação (E9, depende de E13).
-- **B-41 + B-42** — simulador de grade de horários (E10).
-- **B-37 + B-50 + E13** — formulário de histórias + banco de dados + auth OAuth (requer planejamento conjunto).
 
 ## Critérios de aceite (itens de referência)
 
