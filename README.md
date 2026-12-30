@@ -67,11 +67,16 @@ portal-dos-calouros-ufsc/
 ├── docs/                 ← FONTE ÚNICA do conteúdo (Markdown)
 │   ├── centros/          ← fichas dos 13 centros publicados
 │   ├── cursos/           ← 71 fichas de curso, cobrindo os 13 centros
-│   ├── arquitetura.md    ← decisões técnicas e ADRs
+│   ├── adr/              ← decisões, uma por arquivo, com o porquê
+│   ├── agents/           ← guias dos agentes: domínio, tarefas, sessões paralelas
+│   ├── arquitetura.md    ← stack, rotas, API e SEO
 │   ├── identidade-visual.md
 │   ├── product-backlog.md
 │   └── SPRINT.md         ← sprint atual e histórico
-└── .claude/              ← equipe de agentes, skills e comandos Scrum
+├── .claude/              ← agentes, skills, comandos Scrum e hook de verificação
+├── CLAUDE.md             ← regras lidas pelo Claude Code em toda sessão
+├── CONTEXT.md            ← glossário do domínio
+└── PRODUCT.md            ← produto, público e tom
 ```
 
 ## Conteúdo (`docs/`)
@@ -101,11 +106,12 @@ Este projeto é construído e mantido por uma equipe de subagentes do Claude Cod
 | `product-owner` | Mantém o backlog priorizado e define critérios de aceite |
 | `architect` | Decisões técnicas de design — estrutura, escolha de libs, ADRs |
 | `frontend-dev` | Implementa e modifica UI — páginas Next.js, componentes, Tailwind |
-| `backend-dev` | Lógica server-side — Route Handlers, loader de Markdown, schemas |
+| `backend-dev` | Lógica de servidor — Route Handlers, loader de Markdown, JSON-LD, scripts |
 | `content-editor` | Cria e revisa conteúdo em `docs/*.md` com fontes verificadas |
-| `tester` | Roda `npm run lint`, `npm run build` e `npm test`, e reporta pass/fail |
-| `debugger` | Investiga e corrige falhas de build, tipo e lint |
+| `tester` | Roda lint, tipos, testes, build e e2e, e relata sem corrigir |
+| `debugger` | Acha a causa raiz de uma falha e corrige |
 | `ui-ux-designer` | Decisões de design visual, paleta, tipografia, acessibilidade |
+| `judge` | Veredito final, só leitura: veta apenas violação de ADR ou vazamento de dado |
 
 **Slash commands disponíveis:**
 
@@ -113,8 +119,8 @@ Este projeto é construído e mantido por uma equipe de subagentes do Claude Cod
 |---------|-----------|
 | `/sprint-plan` | Grooming do backlog e planejamento do próximo sprint em `docs/SPRINT.md` |
 | `/sprint-run` | Executa o sprint planejado despachando subagentes em ordem de dependência |
-| `/sprint-review` | Fecha o sprint: lint/build/ui-ux-review, atualiza backlog e README |
-| `/sprint-cycle` | Ciclo completo: plan → (confirmação) → run → review |
+| `/sprint-review` | Fecha o sprint: verificações, revisão de tela, judge, backlog e PR (sem merge) |
+| `/sprint-cycle` | Ciclo completo: plan → espera o ok → run → review |
 | `/standup` | Check de progresso/bloqueios (read-only) |
 
 Veja [`docs/product-backlog.md`](docs/product-backlog.md) e [`docs/SPRINT.md`](docs/SPRINT.md) para o trabalho atual.
@@ -151,7 +157,7 @@ Veja [`docs/product-backlog.md`](docs/product-backlog.md) e [`docs/SPRINT.md`](d
 - [x] **v1.23** — Mensagem de contribuição estilo MyUFSC + auditoria dos campos `_A preencher_` (CFH/CFM/CCE/CCA) (Sprint 29)
 - [x] **v1.24** — Favicon próprio, imagem de Open Graph, botão "Sugerir correção" e testes unitários do loader (Vitest no CI) (Sprint 30)
 - [x] **v1.25** — Busca encontra centros, ficha de curso linka de volta ao centro, contraste AA dos links e validação de frontmatter no CI (Sprint 31)
-- [ ] **Próximo** — Varredura de contraste dos links antigos (B-83); ou v2.0 (banco + auth), que é o que destrava as histórias de veteranos
+- [ ] **Próximo** — Testes das rotas da API (B-86); ou v2.0 (banco + auth), que é o que destrava as histórias de veteranos
 - [ ] **v2.0** — Banco de dados (Prisma), formulário de histórias, autenticação OAuth, moderação
 - [ ] **Futuro** — Simulador de grade, blog, avaliação de professores
 
