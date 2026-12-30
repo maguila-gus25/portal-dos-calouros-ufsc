@@ -50,8 +50,7 @@ navegação do calouro segue o fluxo:
 - `/centros/[slug]` (`app/centros/[slug]/page.tsx`) renderiza a ficha do centro
   (`getCenter(slug)`) **e** os cursos daquele centro, filtrando
   `listCourses()` pelo campo `centro` do frontmatter de cada curso.
-- `/cursos` (`app/cursos/page.tsx`) hoje é apenas um `permanentRedirect("/centros")`
-  — a listagem de cursos "solta" foi substituída pela navegação por centro.
+- `/cursos` (`app/cursos/page.tsx`) é a listagem global de cursos, agrupada por centro.
 - Redirects 301 legados em `next.config.ts` (`/secoes/coordenacoes` e
   `/secoes/atleticas` → `/centros/ctc`) preservam links antigos apontados para o
   CTC, já que esse conteúdo virou parte da ficha do centro.
@@ -90,12 +89,21 @@ portal-dos-calouros-ufsc/
 │   │   ├── centros/route.ts
 │   │   ├── centros/[slug]/route.ts
 │   │   └── search/route.ts
-│   ├── busca/page.tsx
-│   ├── centros/page.tsx      ← índice de todos os centros (listCenters)
-│   ├── centros/[slug]/page.tsx ← ficha do centro + cursos daquele centro
-│   ├── cursos/page.tsx       ← permanentRedirect("/centros")
+│   ├── busca/page.tsx        ← noindex (gera URLs infinitas via ?q=)
+│   ├── centros/page.tsx      ← índice de todos os centros
+│   ├── centros/[slug]/page.tsx ← página do centro + cursos daquele centro
+│   ├── cursos/page.tsx       ← listagem de cursos agrupada por centro
 │   ├── cursos/[slug]/page.tsx
-│   ├── secoes/[slug]/page.tsx
+│   ├── secoes/[slug]/page.tsx ← faq/checklist/mapa daqui redirecionam 308
+│   ├── faq/page.tsx          ← rota canônica do FAQ
+│   ├── checklist/page.tsx    ← rota canônica do checklist
+│   ├── mapa/page.tsx         ← rota canônica do mapa (com mapa interativo)
+│   ├── sitemap.ts
+│   ├── robots.ts
+│   ├── manifest.ts
+│   ├── icon.tsx              ← favicon 32×32 (ImageResponse do next/og)
+│   ├── apple-icon.tsx        ← ícone 180×180 para o atalho no iOS
+│   ├── opengraph-image.tsx   ← cartão 1200×630 de preview de link
 │   ├── globals.css
 │   ├── layout.tsx
 │   ├── page.tsx              ← Home
@@ -103,46 +111,84 @@ portal-dos-calouros-ufsc/
 │   └── not-found.tsx
 │
 ├── components/               ← Header, Footer, SearchInput, Badge, NavLinks,
-│                                ThemeToggle, SearchResults…
+│   │                            ThemeToggle, SearchResults, MapView, JsonLd…
+│   └── sections/             ← UI estruturada por seção (Faq, Checklist, Ru,
+│                                Links, Datas, Instagram, Historias…)
 │
 ├── lib/
-│   └── content.ts            ← loader de Markdown (mapa slug→arquivo; listCenters/getCenter)
+│   ├── content.ts            ← loader de Markdown (mapa slug→arquivo; listCenters/getCenter)
+│   └── seo.ts                ← SITE_URL, absoluteUrl e builders de JSON-LD
 │
-├── docs/                     ← FONTE ÚNICA do conteúdo (Markdown) — editar aqui
-│   │   ── conteúdo servido pela API (mapeado por slug no loader) ──
-│   ├── coordenacoes.md
-│   ├── carteira-ru.md
-│   ├── links-importantes.md
-│   ├── datas-importantes.md
-│   ├── atleticas-e-festas.md
-│   ├── instagrams.md
-│   ├── mapa.md
-│   ├── historias-e-feedbacks.md
-│   ├── centros/
-│   │   └── <centro>.md       ← fichas por centro (com frontmatter): ctc, cca, cse, cce, ccs
-│   ├── cursos/
-│   │   └── <curso>.md        ← fichas por curso (com frontmatter)
+├── docs/                     ← FONTE ÚNICA do conteúdo (Markdown)
+│   │   ── conteúdo servido pela API ──
+│   ├── coordenacoes.md       ← contatos das coordenações do CTC
+│   ├── carteira-ru.md        ← como usar o RU e isenção
+│   ├── links-importantes.md  ← CAGR, Moodle, e-mail institucional, PRAE...
+│   ├── datas-importantes.md  ← calendário acadêmico
+│   ├── atleticas-e-festas.md ← atléticas de cada curso e festas tradicionais
+│   ├── instagrams.md         ← perfis oficiais e estudantis para acompanhar
+│   ├── mapa.md               ← orientação no campus (prédios, RU, BU)
+│   ├── historias-e-feedbacks.md ← relatos de veteranos
+│   ├── faq.md                ← perguntas frequentes (H2 = categoria, H3 = pergunta)
+│   ├── checklist-primeira-semana.md ← passo a passo dos primeiros dias
+│   ├── centros/              ← fichas por centro de ensino (frontmatter YAML)
+│   │   └── <slug-do-centro>.md
+│   └── cursos/               ← fichas por curso (frontmatter YAML)
+│       └── <slug-do-curso>.md
 │   │   ── documentação de dev (NÃO servida pela API) ──
-│   ├── README.md             ← índice
-│   ├── arquitetura.md        ← este arquivo
+│   ├── README.md
+│   ├── adr/                  ← decisões, uma por arquivo
+│   ├── agents/               ← como os agentes usam domínio, tarefas e sessões
+│   ├── arquitetura.md
 │   ├── identidade-visual.md
 │   ├── product-backlog.md
-│   └── _modelo-curso.md
+│   ├── SPRINT.md             ← sprint atual + histórico (mantido pelo Product Owner)
+│   ├── deploy.md
+│   └── _modelo-curso.md      ← template para criar novo curso
 │
-├── public/
+├── e2e/                      ← testes Playwright (end-to-end)
+├── tests/                    ← testes Vitest (unitários de lib/content.ts e lib/seo.ts)
+├── scripts/                  ← validate-frontmatter.mjs + geração de ícones do PWA
+├── public/icons/
+├── playwright.config.ts
+├── vitest.config.ts          ← exclui e2e/** para não coletar os specs do Playwright
+├── lighthouserc.json         ← thresholds do Lighthouse CI
+├── eslint.config.mjs
+├── postcss.config.mjs
 ├── next.config.ts
 ├── package.json
+├── skills-lock.json          ← skills instaladas via `npx skills`
 ├── tailwind.config.ts
 ├── tsconfig.json
 ├── vercel.json
-└── README.md
+├── .claude/                  ← agentes, comandos, skills e hook de verificação
+├── CLAUDE.md                 ← regras curtas, lidas em toda sessão
+├── CONTEXT.md                ← glossário do domínio
+├── PRODUCT.md                ← produto, público e tom
+├── README.md
+└── CONTRIBUTING.md
 ```
+
+### Mapa de slugs
+
+| Slug | Arquivo |
+|------|---------|
+| `coordenacoes` | `docs/coordenacoes.md` |
+| `ru` | `docs/carteira-ru.md` |
+| `links` | `docs/links-importantes.md` |
+| `datas` | `docs/datas-importantes.md` |
+| `atleticas` | `docs/atleticas-e-festas.md` |
+| `instagrams` | `docs/instagrams.md` |
+| `mapa` | `docs/mapa.md` |
+| `faq` | `docs/faq.md` |
+| `checklist` | `docs/checklist-primeira-semana.md` |
+| `historias` | `docs/historias-e-feedbacks.md` |
 
 > **Fonte única:** o conteúdo **fica em `docs/`**. O loader em `lib/content.ts` tem
 > um **mapa explícito `slug → arquivo`** (ex.: `coordenacoes` →
 > `docs/coordenacoes.md`). Os arquivos de documentação de dev (`arquitetura.md`,
-> `product-backlog.md`, `identidade-visual.md`, `README.md`, `_modelo-curso.md`)
-> **não** são servidos como conteúdo.
+> `identidade-visual.md`, `product-backlog.md`, `SPRINT.md`, `deploy.md`, `README.md`,
+> `_modelo-curso.md`, `adr/` e `agents/`) **não** são servidos como conteúdo.
 
 ---
 
@@ -155,7 +201,7 @@ Base: `/api`. Route Handlers Next.js. Respostas em JSON.
 | GET | `/api/health` | Healthcheck |
 | GET | `/api/sections` | Lista as seções de conteúdo disponíveis |
 | GET | `/api/sections/{slug}` | Conteúdo de uma seção (ex.: `coordenacoes`, `ru`, `links`) em HTML/estruturado |
-| GET | `/api/courses` | Lista dos cursos do CTC (a partir do frontmatter das fichas) |
+| GET | `/api/courses` | Lista os cursos de todos os centros (a partir do frontmatter das fichas) |
 | GET | `/api/courses/{slug}` | Ficha de um curso |
 | GET | `/api/centros` | Lista os centros de ensino disponíveis (`docs/centros/`) |
 | GET | `/api/centros/{slug}` | Ficha de um centro |
@@ -256,67 +302,42 @@ arquitetura acima comporta todas (ver épicos novos no [backlog](product-backlog
 
 ---
 
-## Decisões registradas (ADR resumido)
+## SEO / AEO / GEO
 
-| # | Decisão | Alternativa descartada | Motivo |
-|---|---------|------------------------|--------|
-| 1 | Backend = API só de conteúdo na v1 | Backend com CMS/admin desde já | Menor complexidade; conteúdo institucional muda pouco |
-| 2 | Conteúdo híbrido (Markdown + DB) | Tudo no banco | Mantém contribuição por PR e simplicidade |
-| 3 | Conteúdo é **fonte única em `docs/`** | Pasta `content/` separada | Editar a informação em **um só lugar**; o site reflete |
-| 4 | Vite/React em vez de Next.js | Next.js (SSR) | Simplicidade; SEO resolvível depois se necessário |
-| 5 | SQLite → PostgreSQL | Postgres desde o dia 1 | Zero setup no início |
-| 6 | Front na Vercel, back no Render | Tudo serverless na Vercel | FastAPI roda melhor como serviço dedicado |
-| 7 | Identidade branco + azul (estilo Facebook) | Identidade da UFSC / paleta autoral chamativa | Familiar e limpa; deixa claro que **não** é oficial |
-| 8 | Migração para Next.js 15 App Router full-stack | Manter Vite + FastAPI separados | Elimina latência de rede entre frontend e backend; simplifica para um único serviço na Vercel; aproveita SSG nativo do Next.js para servir `docs/` sem backend separado |
-| 9 | Navegação reestruturada por centro de ensino (`/centros/[slug]` lista cursos do centro) | Manter `/cursos` como listagem plana de todos os cursos | Portal deixou de ser só do CTC (épico E14); navegar por centro escala melhor conforme mais centros/cursos são adicionados |
+O portal tem structured data (JSON-LD) montado em `lib/seo.ts` e injetado por
+`components/JsonLd.tsx`: `Organization` + `WebSite` sitewide, `FAQPage` em `/faq`,
+`Course` nas fichas de curso e `BreadcrumbList` nas páginas aninhadas.
 
-### ADR-8: Migração para Next.js 15 App Router (2026-07-15)
+Regras ao mexer nisso:
 
-**Contexto:** a stack Vite (frontend) + FastAPI/Render (backend) exigia dois serviços
-independentes, latência de rede entre eles, configuração de CORS e variáveis de
-ambiente de URL. O conteúdo do portal é majoritariamente estático (Markdown em
-`docs/`), o que favorece SSG.
+- O portal é `Organization`, **nunca** `EducationalOrganization`/`CollegeOrUniversity`.
+  Marcá-lo como instituição de ensino faz buscadores e assistentes de IA tratarem
+  ele como fonte oficial da UFSC — viola a regra inegociável.
+- Não declarar `offers`, `hasCourseInstance` ou `courseCode` em `Course`: o portal
+  não tem esses dados confirmados, e structured data inventada é pior que ausente.
+- `robots.ts` libera os crawlers de IA (GPTBot, ClaudeBot, PerplexityBot…) de
+  propósito — ser citado por eles é objetivo do projeto.
+- Cada rota tem uma única URL canônica. `/secoes/faq`, `/secoes/checklist` e
+  `/secoes/mapa` respondem 308 para as rotas dedicadas; não reintroduzir as duas.
 
-**Decisão:** migrar para Next.js 15 App Router full-stack hospedado inteiramente na
-Vercel. O frontend usa SSG/SSR nativo; a API é implementada como Route Handlers em
-`app/api/`. O loader de Markdown (`lib/content.ts`) usa `gray-matter` + `marked` —
-equivalente funcional ao `python-frontmatter` + `markdown-it-py` do backend Python
-descartado.
+Skills disponíveis para esse trabalho: `seo`, `seo-geo`, `seo-aeo-best-practices`.
 
-**Consequências:**
-- Não há mais backend Python nem deploy no Render.
-- Todos os agentes (backend-dev, frontend-dev) devem operar no mesmo projeto Next.js.
-- Banco de dados futuro (v1.1+) será integrado via Prisma, não SQLAlchemy.
-- ADR-4 (Vite em vez de Next.js) e ADR-6 (Vercel + Render) ficam supersedidos por este ADR.
+---
 
-### ADR-9: Navegação reestruturada por centro de ensino (2026-07-29, Sprint 15)
+## Decisões registradas
 
-**Contexto:** o portal nasceu focado só no CTC (Centro Tecnológico), com `/cursos`
-listando todas as fichas de curso em uma lista plana e `/secoes/coordenacoes` +
-`/secoes/atleticas` cobrindo só o CTC. O épico **E14** expandiu o escopo para
-todos os centros de ensino da UFSC (CCA, CSE, CCE, CCS publicados até o Sprint 15,
-além do CTC), o que tornou a listagem plana de cursos pouco escalável e a
-identidade "portal do CTC" desatualizada.
+Cada decisão fica em um arquivo de [`docs/adr/`](adr/). Decisão aceita não se apaga: uma nova a substitui ou emenda.
 
-**Decisão:** introduzir `docs/centros/<slug>.md` como fonte única do conteúdo de
-cada centro (mesmo padrão de frontmatter YAML das fichas de curso), com
-`listCenters()`/`getCenter()` em `lib/content.ts` e as rotas `GET /api/centros` e
-`GET /api/centros/{slug}`. A navegação do calouro passa a ser
-`/ → /centros → /centros/[slug] → /cursos/[slug]`: a página de cada centro lista
-os cursos daquele centro (filtrando `listCourses()` pelo campo `centro`).
-`/cursos` vira um `permanentRedirect("/centros")`, e os links legados
-`/secoes/coordenacoes` e `/secoes/atleticas` (conteúdo específico do CTC) recebem
-redirect 301 para `/centros/ctc` em `next.config.ts`. Header, hero e navegação
-deixam de mencionar "CTC" como identidade do portal.
-
-**Consequências:**
-- `docs/cursos/<slug>.md` continua sendo a fonte única das fichas de curso; o
-  campo `centro` do frontmatter agora determina em qual página de centro o curso
-  aparece listado.
-- Links antigos para `/cursos` e para as seções de coordenações/atléticas do CTC
-  continuam funcionando via redirect permanente (301), sem quebrar SEO nem
-  favoritos salvos por usuários.
-- Novos centros (B-60: CCJ, CFH, CFM) só exigem criar `docs/centros/<slug>.md` —
-  nenhuma mudança de código é necessária para listá-los em `/centros`.
-
-> Este documento é vivo. Mudou uma decisão? Atualize a tabela acima e o diagrama.
+- [0001](adr/0001-api-so-de-conteudo.md) A API da v1 só serve conteúdo
+- [0002](adr/0002-conteudo-hibrido-markdown-e-banco.md) Conteúdo institucional em Markdown, conteúdo de usuário em banco
+- [0003](adr/0003-docs-e-a-fonte-unica.md) O conteúdo institucional vive só em `docs/`
+- [0004](adr/0004-vite-em-vez-de-nextjs.md) Vite com React em vez de Next.js *(substituída)*
+- [0005](adr/0005-sqlite-em-dev-postgres-em-producao.md) SQLite em desenvolvimento, PostgreSQL em produção
+- [0006](adr/0006-front-na-vercel-back-no-render.md) Frontend na Vercel e backend no Render *(substituída)*
+- [0007](adr/0007-identidade-branco-e-azul.md) Identidade branca e azul, no estilo do Facebook
+- [0008](adr/0008-nextjs-full-stack-na-vercel.md) Next.js 15 App Router full-stack, inteiro na Vercel
+- [0009](adr/0009-navegacao-por-centro.md) A navegação parte do centro de ensino
+- [0010](adr/0010-o-portal-e-sempre-nao-oficial.md) O portal se apresenta como não oficial em toda superfície
+- [0011](adr/0011-nunca-inventar-dado.md) Dado sem fonte oficial fica como `_A preencher_`
+- [0012](adr/0012-so-contato-institucional-publico.md) O portal não publica dado pessoal de terceiros sem consentimento
+- [0013](adr/0013-merge-e-do-mantenedor.md) Agentes param no Pull Request; o merge é do mantenedor
