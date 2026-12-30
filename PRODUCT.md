@@ -25,7 +25,7 @@ ela veio.
 ## Capabilities and Constraints
 
 - Conteúdo em Markdown, em `docs/`; contribuição por Pull Request ou issue.
-- Sem login, banco ou formulário próprio. Envio de histórias pelo site está em aberto (B-37, B-50, E13).
+- Sem login, banco ou formulário próprio. Histórias chegam pelo formulário de issue do GitHub.
 - Termos do domínio em [CONTEXT.md](CONTEXT.md). Regras e porquês em [docs/adr/](docs/adr/).
 
 ## Brand Commitments
