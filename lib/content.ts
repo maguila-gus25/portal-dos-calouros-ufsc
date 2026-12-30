@@ -162,7 +162,8 @@ function inlineHtml(text: string): string {
 
 /** Renders a list item's tokens (which may include nested block content) to HTML, unwrapping a single wrapping <p> for tight lists. */
 function listItemHtml(tokens: Token[]): string {
-  const html = marked.parser(tokens, { async: false }) as string;
+  // Sem opções: passar qualquer uma descarta o renderer de links do `marked.use`.
+  const html = marked.parser(tokens);
   const match = html.match(/^<p>([\s\S]*)<\/p>\s*$/);
   return (match ? match[1] : html).trim();
 }
@@ -217,7 +218,7 @@ export function parseBlocks(md: string): SectionBlock[] {
       }
       case "blockquote": {
         const blockquote = token as Tokens.Blockquote;
-        blocks.push({ type: "blockquote", html: marked.parser(blockquote.tokens, { async: false }) as string });
+        blocks.push({ type: "blockquote", html: marked.parser(blockquote.tokens) });
         break;
       }
       case "code": {

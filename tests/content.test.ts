@@ -346,6 +346,9 @@ describe("links entre páginas de docs/", () => {
     ["#topo", "#topo"],
   ])("%s vira %s", (de, para) => expect(internalHref(de)).toBe(para));
 
+  // As telas usam os blocos, que passam por outro caminho do marked.
+  const htmlDosBlocos = (md: string) => JSON.stringify(parseBlocks(md)).replace(/\\"/g, '"');
+
   it("nenhuma página publicada tem link relativo, e todo link interno existe", () => {
     const paginas = [
       ...listSections().map((s) => getSection(s.slug)!),
@@ -359,7 +362,7 @@ describe("links entre páginas de docs/", () => {
       ...listCenters().map((c) => `/centros/${c.slug}`),
     ]);
     const quebrados = paginas.flatMap((p) =>
-      [...p.content_html.matchAll(/href="([^"]*)"/g)]
+      [...(p.content_html + htmlDosBlocos(p.content_md)).matchAll(/href="([^"]*)"/g)]
         .map((m) => m[1])
         .filter((href) => !/^(https?:|mailto:|tel:|#)/.test(href) && !rotas.has(href.split("#")[0]))
         .map((href) => `${p.slug}: ${href}`)
