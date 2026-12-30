@@ -157,7 +157,7 @@ Veja [`docs/product-backlog.md`](docs/product-backlog.md) e [`docs/SPRINT.md`](d
 - [x] **v1.23** — Mensagem de contribuição estilo MyUFSC + auditoria dos campos `_A preencher_` (CFH/CFM/CCE/CCA) (Sprint 29)
 - [x] **v1.24** — Favicon próprio, imagem de Open Graph, botão "Sugerir correção" e testes unitários do loader (Vitest no CI) (Sprint 30)
 - [x] **v1.25** — Busca encontra centros, ficha de curso linka de volta ao centro, contraste AA dos links e validação de frontmatter no CI (Sprint 31)
-- [ ] **Próximo** — Testes das rotas da API (B-86); ou v2.0 (banco + auth), que é o que destrava as histórias de veteranos
+- [ ] **Próximo** — v2.0 (banco + auth), que é o que destrava as histórias de veteranos; veja a ordem no [backlog](docs/product-backlog.md)
 - [ ] **v2.0** — Banco de dados (Prisma), formulário de histórias, autenticação OAuth, moderação
 - [ ] **Futuro** — Simulador de grade, blog, avaliação de professores
 
