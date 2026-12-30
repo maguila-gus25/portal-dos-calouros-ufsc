@@ -111,6 +111,10 @@ describe("parseBlocks", () => {
 });
 
 describe("getSection", () => {
+  it.each(["constructor", "toString", "__proto__"])("retorna null para a propriedade herdada %s", (slug) => {
+    expect(getSection(slug)).toBeNull();
+  });
+
   it("retorna conteúdo completo para um slug válido do SLUG_MAP", () => {
     const section = getSection("faq");
     expect(section).not.toBeNull();
