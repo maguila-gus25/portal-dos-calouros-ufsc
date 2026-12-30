@@ -3,10 +3,6 @@
 O Campus Trindade é grande e, no começo, todo mundo se perde. Esta página ajuda a
 achar os lugares que você mais vai usar como calouro do CTC.
 
-> ⚠️ Não incorporamos um mapa interativo aqui ainda (isso entra na versão site —
-> ver [README do projeto](../README.md)). Por enquanto, use os links oficiais e a
-> lista de referências abaixo. Preencha os campos `_A preencher_` com a localização real.
-
 ## Mapa oficial
 
 - **Mapa e endereços da UFSC:** <https://ufsc.br/mapa-e-enderecos/>
@@ -35,14 +31,6 @@ achar os lugares que você mais vai usar como calouro do CTC.
 1. Descubra o **prédio e a sala** das suas aulas no [CAGR](links-importantes.md).
 2. Chegue com **antecedência** no primeiro dia — o campus é grande.
 3. Salve no celular a localização do **RU**, da **coordenação** e da **BU**.
-
-## Para a versão site
-
-Quando o portal virar site, o ideal é embutir:
-- Mapa interativo (imagem anotada ou Google Maps embed).
-- Marcadores clicáveis por categoria (aulas, comida, estudo, transporte).
-
-Ver [modelo de dados / arquitetura](../README.md#o-portal-como-site-visão-de-produto).
 
 ---
 

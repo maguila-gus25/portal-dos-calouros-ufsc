@@ -73,4 +73,41 @@ test.describe("Smoke tests — Portal dos Calouros UFSC", () => {
     await page.goto("/busca?q=Centro%20Tecnológico");
     await expect(page.locator('a[href="/centros/ctc"]').first()).toBeVisible();
   });
+
+  test("aviso de não oficial aparece no topo e no rodapé", async ({ page }) => {
+    await page.goto("/cursos/ciencias-da-computacao");
+    await expect(page.getByText("Feito por estudantes, não oficial")).toBeVisible();
+    await expect(page.getByText("Projeto independente feito por estudantes. Não é um site oficial da UFSC.")).toBeVisible();
+  });
+
+  test("home leva a um passo do checklist", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Ativar o idUFSC" }).click();
+    await expect(page).toHaveURL(/\/checklist#passo-1-1$/);
+    await expect(page.locator("#passo-1-1")).toBeInViewport();
+  });
+
+  test("busca de curso funciona sem acento", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("searchbox", { name: "Nome do curso" }).fill("ciencias da computacao");
+    await page.keyboard.press("Enter");
+    await expect(page.locator('a[href="/cursos/ciencias-da-computacao"]')).toBeVisible();
+  });
+
+  test("menu do celular abre, navega e fecha", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+    await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: "Centros" }).click();
+    await expect(page).toHaveURL(/\/centros$/);
+    await expect(page.getByRole("button", { name: "Abrir menu" })).toBeVisible();
+  });
+
+  for (const rota of ["/", "/centros/ctc", "/cursos/medicina", "/secoes/links", "/mapa", "/faq"]) {
+    test(`sem rolagem lateral em 375 px: ${rota}`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(rota);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+    });
+  }
 });

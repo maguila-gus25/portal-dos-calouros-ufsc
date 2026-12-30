@@ -12,7 +12,8 @@ com gray-matter e marked. Não há banco, login nem backend separado.
 Código ou conteúdo que viola um destes é um bug.
 
 1. **Sempre não oficial.** Toda página tem o rodapé *"Projeto independente feito por estudantes. Não é um
-   site oficial da UFSC."* Nada de brasão, logotipo ou cores que sugiram vínculo. Nos dados estruturados o
+   site oficial da UFSC."* Nada de brasão, logotipo ou cores que sugiram vínculo; o azul da UFSC só
+   nas condições da [ADR 0014](docs/adr/0014-identidade-de-caderno-com-azul-da-ufsc.md). Nos dados estruturados o
    portal é `Organization`, nunca instituição de ensino. [ADR 0010](docs/adr/0010-o-portal-e-sempre-nao-oficial.md)
 2. **Nunca inventar dado.** Todo dado factual tem fonte oficial. Sem fonte, o campo fica `_A preencher_`.
    [ADR 0011](docs/adr/0011-nunca-inventar-dado.md)

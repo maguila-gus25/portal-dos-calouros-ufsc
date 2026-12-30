@@ -334,10 +334,11 @@ Cada decisão fica em um arquivo de [`docs/adr/`](adr/). Decisão aceita não se
 - [0004](adr/0004-vite-em-vez-de-nextjs.md) Vite com React em vez de Next.js *(substituída)*
 - [0005](adr/0005-sqlite-em-dev-postgres-em-producao.md) SQLite em desenvolvimento, PostgreSQL em produção
 - [0006](adr/0006-front-na-vercel-back-no-render.md) Frontend na Vercel e backend no Render *(substituída)*
-- [0007](adr/0007-identidade-branco-e-azul.md) Identidade branca e azul, no estilo do Facebook
+- [0007](adr/0007-identidade-branco-e-azul.md) Identidade branca e azul, no estilo do Facebook *(substituída)*
 - [0008](adr/0008-nextjs-full-stack-na-vercel.md) Next.js 15 App Router full-stack, inteiro na Vercel
 - [0009](adr/0009-navegacao-por-centro.md) A navegação parte do centro de ensino
 - [0010](adr/0010-o-portal-e-sempre-nao-oficial.md) O portal se apresenta como não oficial em toda superfície
 - [0011](adr/0011-nunca-inventar-dado.md) Dado sem fonte oficial fica como `_A preencher_`
 - [0012](adr/0012-so-contato-institucional-publico.md) O portal não publica dado pessoal de terceiros sem consentimento
 - [0013](adr/0013-merge-e-do-mantenedor.md) Agentes param no Pull Request; o merge é do mantenedor
+- [0014](adr/0014-identidade-de-caderno-com-azul-da-ufsc.md) Identidade de caderno de estudante, com o azul da UFSC

@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+import { PageHero } from "@/components/PageHero";
+import { Folha } from "@/components/Rabisco";
 import { SearchInput } from "@/components/SearchInput";
 import { SearchResults } from "@/components/SearchResults";
 import type { Metadata } from "next";
@@ -21,18 +22,15 @@ export default async function SearchPage({ searchParams }: Props) {
   const query = q.trim();
 
   return (
-    <div className="space-y-4">
-      <section className="card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">Busca</h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          Procure por coordenação, curso, atlética, RU, datas…
-        </p>
-        <SearchInput initialQuery={query} className="mt-4" placeholder="O que você quer saber?" />
-      </section>
+    <>
+      <PageHero titulo="Busca" voltar={{ href: "/", label: "Início" }} rabisco="estrela">
+        <p>Procure por curso, coordenação, atlética, RU, datas…</p>
+        <SearchInput key={query} initialQuery={query} className="mt-5 max-w-xl" placeholder="O que você quer saber?" />
+      </PageHero>
 
-      <Suspense fallback={<div className="card p-6 text-muted-foreground text-sm">Carregando resultados…</div>}>
+      <Folha>
         <SearchResults query={query} />
-      </Suspense>
-    </div>
+      </Folha>
+    </>
   );
 }

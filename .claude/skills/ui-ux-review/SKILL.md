@@ -1,6 +1,6 @@
 ---
 name: ui-ux-review
-description: Auditoria de design e acessibilidade das páginas/componentes contra o design system branco+azul (estilo Facebook) de docs/identidade-visual.md — verifica tipografia, espaçamento, uso correto de cores, mobile-first, modo escuro e acessibilidade WCAG AA. Use após implementar ou modificar seções de UI, antes de /sprint-review, ou quando pedido explicitamente.
+description: Auditoria de design e acessibilidade das páginas/componentes contra o design system de caderno (ADR 0014) de docs/identidade-visual.md — verifica tipografia, espaçamento, uso correto de cores, mobile-first, modo escuro e acessibilidade WCAG AA. Use após implementar ou modificar seções de UI, antes de /sprint-review, ou quando pedido explicitamente.
 ---
 
 # UI/UX Review
@@ -10,7 +10,7 @@ Audite o estado atual do site contra `docs/identidade-visual.md`. Produza uma ta
 ## Checklist
 
 ### Tipografia
-- A única fonte é a Inter, pelo `next/font`, com as do sistema como reserva. Nenhuma fonte vem de CDN.
+- A única fonte é a Schibsted Grotesk, pelo `next/font`, com as do sistema como reserva. Nenhuma fonte vem de CDN.
 - Hierarquia clara: título de seção > body > legenda — consistente entre todas as páginas.
 - Comprimento de linha do body legível (~60-80 chars) — verificar uso de `max-w-*` em blocos de texto.
 
@@ -22,8 +22,7 @@ Audite o estado atual do site contra `docs/identidade-visual.md`. Produza uma ta
 ### Cores & Contraste
 - Nenhuma cor fora dos tokens — buscar `#[0-9a-fA-F]{3,8}` e `rgb(` em `app/` e `components/`. Exceções legítimas:
   `globals.css`, os ícones e a imagem de preview (`ImageResponse` não lê CSS).
-- Os quatro azuis estão no lugar certo: `--primary-link` em texto, `--primary-on-tint` sobre fundo azulado,
-  `--primary-button` só como fundo de botão. Valores e pares medidos em `docs/identidade-visual.md`.
+- Cada token no lugar certo: `--primary-link` em link, `--primary-on-tint` sobre fundo azulado, `--pen` só em desenho. Valores e pares medidos em `docs/identidade-visual.md`.
 - Todo texto passa em WCAG AA (4,5:1; 3:1 para texto grande), nos dois modos. Meça, não estime.
 
 ### Mobile-first

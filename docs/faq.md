@@ -26,7 +26,7 @@ Acesse em: <https://cagr.sistemas.ufsc.br/>
 Para entrar, use seu **idUFSC** (o mesmo login que você usa no e-mail e no Moodle).
 Se ainda não ativou o idUFSC, faça isso primeiro em <https://idufsc.ufsc.br/>.
 
-Mais sistemas essenciais em [links-importantes.md](links-importantes.md).
+Mais sistemas essenciais em [Links importantes](links-importantes.md).
 
 ---
 
@@ -43,7 +43,7 @@ períodos de ajuste foram:
 - **2026.2:** ajuste online de 23 a 27/07, com ajuste adicional de 31/07 a 03/08.
   Ajustes excepcionais via coordenação em 10 e 11/08.
 
-Consulte as datas atualizadas em [datas-importantes.md](datas-importantes.md) e
+Consulte as datas atualizadas em [Datas importantes](datas-importantes.md) e
 na fonte oficial: <https://dae.ufsc.br/calendario-academico-de-graduacao/>
 
 ---
@@ -61,7 +61,7 @@ Os prazos de **trancamento de matrícula no semestre** (trancamento geral) são:
 - **2026.2:** até **23/09/2026**
 
 Depois dessas datas, não é possível mais trancar. Veja mais em
-[datas-importantes.md](datas-importantes.md).
+[Datas importantes](datas-importantes.md).
 
 ---
 
@@ -72,12 +72,12 @@ inteiro — você não cursa nenhuma disciplina naquele semestre, mas mantém se
 com a UFSC.
 
 O trancamento é feito pelo CAGR dentro do prazo estabelecido no calendário acadêmico
-(ver [datas-importantes.md](datas-importantes.md)). Há um limite de semestres que
+(ver [Datas importantes](datas-importantes.md)). Há um limite de semestres que
 podem ser trancados ao longo do curso — consulte sua coordenação para saber quantos
 você tem disponíveis.
 
 > Fonte: <https://cagr.sistemas.ufsc.br/> e coordenação do seu curso
-> (ver [coordenacoes.md](coordenacoes.md)).
+> (ver [Coordenações](coordenacoes.md)).
 
 ---
 
@@ -96,7 +96,7 @@ também precisa cursar novamente, mas sem o benefício de algumas progressões q
 o DP pode trazer dependendo do curso.
 
 Para entender as regras do seu curso específico, consulte sua coordenação
-(ver [coordenacoes.md](coordenacoes.md)).
+(ver [Coordenações](coordenacoes.md)).
 
 ---
 
@@ -112,7 +112,7 @@ Para comer no RU você precisa de cadastro ativo. O passo a passo é:
 3. Adicione crédito para pagar as refeições (o valor é debitado a cada refeição).
 4. Na catraca, identifique-se conforme a orientação do RU.
 
-Guia completo em [carteira-ru.md](carteira-ru.md).
+Guia completo em [Carteira do RU](carteira-ru.md).
 
 Dúvidas sobre cadastro e cartão: **Setor de Cartão do RU — (48) 3721-8503**.
 
@@ -132,9 +132,9 @@ Para solicitar:
 Detalhes e critérios em: <https://prae.ufsc.br/isencao-alimentacao/>
 
 Os prazos de inscrição para bolsas e benefícios PRAE em 2026 estão em
-[datas-importantes.md](datas-importantes.md).
+[Datas importantes](datas-importantes.md).
 
-Guia completo do RU em [carteira-ru.md](carteira-ru.md).
+Guia completo do RU em [Carteira do RU](carteira-ru.md).
 
 ---
 
@@ -166,7 +166,7 @@ Todo aluno de graduação recebe um e-mail `@grad.ufsc.br`. Para ativar e usar:
 O e-mail institucional é necessário para inscrições em bolsas, editais da PRAE e
 comunicados oficiais. Não deixe para ativar depois.
 
-Mais detalhes em [links-importantes.md](links-importantes.md), seção "E-mail institucional no celular".
+Mais detalhes em [Links importantes](links-importantes.md), seção "E-mail institucional no celular".
 
 ---
 
@@ -189,7 +189,7 @@ login vale para CAGR, Moodle e e-mail.
 
 Tutoriais oficiais da SeTIC: <https://wireless.ufsc.br/configuracao/>
 
-Instruções completas em [links-importantes.md](links-importantes.md), seção "Wi-Fi no campus (eduroam)".
+Instruções completas em [Links importantes](links-importantes.md), seção "Wi-Fi no campus (eduroam)".
 
 ---
 
@@ -207,7 +207,7 @@ entre elas:
 - **Auxílio Creche**
 
 Os processos seletivos abrem no início de cada semestre. Os prazos de inscrição
-para 2026 estão em [datas-importantes.md](datas-importantes.md), seção "PRAE — Bolsas e Assistência Estudantil 2026".
+para 2026 estão em [Datas importantes](datas-importantes.md), seção "PRAE — Bolsas e Assistência Estudantil 2026".
 
 Para detalhes sobre critérios e documentação: <https://prae.ufsc.br/>
 
@@ -230,7 +230,7 @@ A PRAE cuida de:
 
 **Contato:** <https://prae.ufsc.br/> · (48) 3721-4193 / 9545 / 9494 · prae@contato.ufsc.br
 
-Link direto também em [links-importantes.md](links-importantes.md), seção "Apoio ao estudante".
+Link direto também em [Links importantes](links-importantes.md), seção "Apoio ao estudante".
 
 ---
 
@@ -248,11 +248,11 @@ a dia. É para lá que você vai quando precisar de:
 - Atestados e declarações específicas do curso
 
 Cada curso do CTC tem sua própria coordenação com e-mail, telefone e horário de
-atendimento. Consulte os contatos em [coordenacoes.md](coordenacoes.md).
+atendimento. Consulte os contatos em [Coordenações](coordenacoes.md).
 
 > Dica: a coordenação é bem diferente do DAE (Departamento de Administração Escolar),
 > que emite documentos oficiais como histórico e diploma. Ver
-> [coordenacoes.md](coordenacoes.md) para entender a diferença.
+> [Coordenações](coordenacoes.md) para entender a diferença.
 
 ---
 
@@ -268,7 +268,7 @@ infecciosa) em que a coordenação pode analisar. Em caso de ausências prolonga
 por motivo de saúde, procure a coordenação do seu curso o quanto antes.
 
 > Fonte: Regulamento dos Cursos de Graduação da UFSC — consulte sua coordenação
-> para os detalhes aplicáveis ao seu caso (ver [coordenacoes.md](coordenacoes.md)).
+> para os detalhes aplicáveis ao seu caso (ver [Coordenações](coordenacoes.md)).
 
 ---
 
@@ -284,7 +284,7 @@ Site: <https://portal.bu.ufsc.br/> · Telefone: (48) 3721-4452
 É o restaurante universitário mais próximo dos alunos do CTC.
 Horários atualizados em: <https://ru.ufsc.br/horario-de-funcionamento/>
 
-Mapa geral do campus e referências de localização em [mapa.md](mapa.md).
+Mapa geral do campus e referências de localização em [Mapa](mapa.md).
 Mapa interativo oficial: <https://estrutura.ufsc.br/mapa/>
 
 ---
@@ -293,10 +293,10 @@ Mapa interativo oficial: <https://estrutura.ufsc.br/mapa/>
 
 Cada curso do CTC fica em um prédio diferente dentro do campus. A lista completa
 com endereço (sala e prédio), e-mail e telefone de cada coordenação está em
-[coordenacoes.md](coordenacoes.md).
+[Coordenações](coordenacoes.md).
 
 Como localizar no primeiro dia:
-1. Veja o endereço da coordenação do seu curso em [coordenacoes.md](coordenacoes.md).
+1. Veja o endereço da coordenação do seu curso em [Coordenações](coordenacoes.md).
 2. Use o mapa interativo do campus: <https://estrutura.ufsc.br/mapa/>
 3. Mapas técnicos com código de cada prédio: <https://dpae.ufsc.br/mapas/>
 

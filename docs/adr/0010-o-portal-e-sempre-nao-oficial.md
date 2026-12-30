@@ -10,7 +10,8 @@ O calouro decide matrícula e prazo com base no que lê. Se confundir o portal c
 **Regras:**
 
 - Toda página traz o rodapé: *"Projeto independente feito por estudantes. Não é um site oficial da UFSC."*
-- Nunca usar brasão, logotipo ou cores da UFSC de forma que sugira vínculo.
+- Nunca usar brasão, logotipo ou cores da UFSC de forma que sugira vínculo. O azul é permitido nas condições da
+  [ADR 0014](0014-identidade-de-caderno-com-azul-da-ufsc.md).
 - Nos dados estruturados, o portal é `Organization`, nunca `EducationalOrganization` nem `CollegeOrUniversity`. Buscadores e assistentes de IA tratariam o portal como fonte oficial.
 - Publicidade, se houver, é marcada como publicidade e nunca sugere endosso da UFSC.
 

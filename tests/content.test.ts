@@ -9,6 +9,8 @@ import {
   listCenters,
   getCenter,
   search,
+  internalHref,
+  plainText,
 } from "@/lib/content";
 
 afterEach(() => {
@@ -310,5 +312,58 @@ describe("search", () => {
     const results = search("Centro Tecnológico");
     const encontrado = results.find((r) => r.type === "centro" && r.slug === "ctc");
     expect(encontrado).toBeDefined();
+  });
+});
+
+describe("busca para gente", () => {
+  it("ignora acento e maiúscula, e põe quem bate no título primeiro", () => {
+    expect(search("ciencias da computacao")[0]).toMatchObject({ type: "course", slug: "ciencias-da-computacao" });
+    expect(search("MATRICULA").map((r) => r.slug)).toEqual(search("matrícula").map((r) => r.slug));
+  });
+
+  it("os trechos não mostram marcação de Markdown", () => {
+    for (const { snippet } of search("telefone")) expect(snippet).not.toMatch(/\*\*|^#|\[ \]|\]\(/);
+  });
+
+  it("plainText tira a marcação e preserva sublinhado de perfil", () => {
+    expect(plainText("## Título\n- [ ] **Um** [link](x.md) `cod`\n| a | b |\n|---|:-:|\n| @cal_pe_ufsc | _A preencher_ |")).toBe(
+      "Título Um link cod a b @cal_pe_ufsc A preencher"
+    );
+  });
+});
+
+describe("links entre páginas de docs/", () => {
+  it.each([
+    ["../coordenacoes.md", "/secoes/coordenacoes"],
+    ["mapa.md", "/mapa"],
+    ["links-importantes.md#wi-fi", "/secoes/links#wi-fi"],
+    ["../centros/ctc.md", "/centros/ctc"],
+    ["cursos/medicina.md", "/cursos/medicina"],
+    ["medicina.md", "/cursos/medicina"],
+    ["cursos/", "/cursos"],
+    ["https://ufsc.br/a.md", "https://ufsc.br/a.md"],
+    ["mailto:a@ufsc.br", "mailto:a@ufsc.br"],
+    ["#topo", "#topo"],
+  ])("%s vira %s", (de, para) => expect(internalHref(de)).toBe(para));
+
+  it("nenhuma página publicada tem link relativo, e todo link interno existe", () => {
+    const paginas = [
+      ...listSections().map((s) => getSection(s.slug)!),
+      ...listCourses().map((c) => getCourse(c.slug)!),
+      ...listCenters().map((c) => getCenter(c.slug)!),
+    ];
+    const rotas = new Set([
+      "/", "/faq", "/mapa", "/checklist", "/cursos", "/centros",
+      ...listSections().map((s) => `/secoes/${s.slug}`),
+      ...listCourses().map((c) => `/cursos/${c.slug}`),
+      ...listCenters().map((c) => `/centros/${c.slug}`),
+    ]);
+    const quebrados = paginas.flatMap((p) =>
+      [...p.content_html.matchAll(/href="([^"]*)"/g)]
+        .map((m) => m[1])
+        .filter((href) => !/^(https?:|mailto:|tel:|#)/.test(href) && !rotas.has(href.split("#")[0]))
+        .map((href) => `${p.slug}: ${href}`)
+    );
+    expect(quebrados).toEqual([]);
   });
 });

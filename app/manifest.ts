@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Guia feito por estudantes para calouros da UFSC (Florianópolis).",
     start_url: "/",
     display: "standalone",
-    background_color: "#F0F2F5",
-    theme_color: "#1877F2",
+    background_color: "#FFFFFF",
+    theme_color: "#003893",
     lang: "pt-BR",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

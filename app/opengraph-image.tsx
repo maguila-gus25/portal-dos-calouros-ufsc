@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { PONTOS, RABISCOS, type NomeRabisco } from "@/components/Rabisco";
 
 /**
  * Cartão de preview para WhatsApp/Discord/Twitter (convenção `app/opengraph-image.tsx`).
@@ -15,92 +16,43 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const AZUL = "#003893";
+const CIANO = "#7DDFF2";
+const LINHAS = Array.from({ length: 50 }, (_, i) => `M${i * 24} 0V630M0 ${i * 24}H1200`).join("");
+
+/** `[desenho, x, y, escala, cor]`, com as cores e os desenhos da ADR 0014. */
+const DESENHOS: [NomeRabisco, number, number, number, string][] = [
+  ["capelo", 930, 60, 3, CIANO],
+  ["mochila", 820, 250, 1.6, "#ffffff"],
+  ["estrela", 1080, 280, 1, "#ffffff"],
+  ["bicicleta", 850, 495, 1.4, "#128FBA"],
+  ["cafe", 975, 495, 1.3, AZUL],
+  ["livro", 1080, 495, 1.3, "#128FBA"],
+];
+
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #156bf4 0%, #8c35e3 100%)",
-          padding: "80px",
-          color: "#ffffff",
-          fontFamily: "system-ui, sans-serif",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 120,
-            height: 120,
-            borderRadius: 28,
-            background: "rgba(255,255,255,0.16)",
-            border: "2px solid rgba(255,255,255,0.4)",
-          }}
-        >
-          <svg
-            width="72"
-            height="72"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-            <path d="M22 10v6" />
-            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-          </svg>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", fontFamily: "system-ui, sans-serif" }}>
+        <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", top: 0, left: 0 }}>
+          <path d={LINHAS} stroke="#E9F0FA" strokeWidth="1.5" />
+          <path d="M0 0H1200V431H0Z" fill={AZUL} />
+          <path d={`M0 0 ${PONTOS} L1200 0Z`} fill={AZUL} transform="translate(0 430) scale(1 1.6)" />
+          {DESENHOS.map(([nome, x, y, escala, cor]) => (
+            <g key={nome} transform={`translate(${x} ${y}) scale(${escala})`} fill="none" stroke={cor} strokeWidth={5 / escala} strokeLinecap="round" strokeLinejoin="round">
+              {RABISCOS[nome].map((d) => (
+                <path key={d} d={d} />
+              ))}
+            </g>
+          ))}
+        </svg>
+        <div style={{ position: "absolute", left: 72, top: 78, width: 740, display: "flex", flexDirection: "column", color: "#ffffff" }}>
+          <div style={{ display: "flex", fontSize: 84, lineHeight: 1.1, letterSpacing: -2 }}>Portal dos Calouros UFSC</div>
+          <div style={{ display: "flex", marginTop: 24, fontSize: 36 }}>Você passou. E agora?</div>
         </div>
-
-        <div
-          style={{
-            display: "flex",
-            marginTop: 36,
-            fontSize: 66,
-            fontWeight: 800,
-            textAlign: "center",
-            letterSpacing: -1,
-          }}
-        >
-          Portal dos Calouros UFSC
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            marginTop: 20,
-            fontSize: 32,
-            fontWeight: 500,
-            textAlign: "center",
-            opacity: 0.95,
-            maxWidth: 920,
-          }}
-        >
-          Guia feito por estudantes para calouros da UFSC — Florianópolis
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            marginTop: 48,
-            fontSize: 22,
-            fontWeight: 500,
-            textAlign: "center",
-            opacity: 0.78,
-            padding: "10px 24px",
-            borderRadius: 999,
-            border: "1px solid rgba(255,255,255,0.35)",
-          }}
-        >
-          Projeto independente. Não é um site oficial da UFSC.
+        <div style={{ position: "absolute", left: 72, top: 496, width: 720, display: "flex", flexDirection: "column", color: "#0A1B3D" }}>
+          <div style={{ display: "flex", fontSize: 38 }}>Feito por estudantes, não oficial</div>
+          <div style={{ display: "flex", marginTop: 6, fontSize: 26 }}>Não é um site oficial da UFSC.</div>
         </div>
       </div>
     ),

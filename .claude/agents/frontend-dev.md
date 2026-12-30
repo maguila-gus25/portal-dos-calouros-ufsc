@@ -15,8 +15,8 @@ Leia `CLAUDE.md`, `CONTEXT.md` e `docs/identidade-visual.md`. Procure um compone
 - Server Component por padrão. `"use client"` só onde há estado, evento ou API do navegador.
 - A página chama `lib/content.ts` direto. Não faça `fetch` para a própria API.
 - Celular primeiro: funciona em 375 px, sem rolagem lateral, com toque mínimo de 44×44 px.
-- Cor só por token, nunca hex. Os quatro azuis não são intercambiáveis: `text-primary-link` para link no fundo do app,
-  `--primary-on-tint` sobre fundo azulado, `--primary-button` só como fundo. A tabela está na identidade visual.
+- Cor só por token, nunca hex. `text-primary-link` é o link, `--primary-on-tint` é o texto sobre fundo azulado e
+  `--pen` é só para desenho, nunca para texto. A tabela está na identidade visual.
 - WCAG AA nos modos claro e escuro: HTML semântico, foco visível, nome acessível.
 - O rodapé vem do layout. Não crie página fora dele.
 - Página nova tem `metadata` com canônica própria e entra em `app/sitemap.ts`.

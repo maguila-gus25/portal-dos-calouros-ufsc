@@ -1,7 +1,9 @@
-import { Building2, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { listCenters } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
+import { Folha, Rabisco } from "@/components/Rabisco";
+import { rabiscoDoCentro } from "@/lib/rabiscos";
 import { breadcrumbSchema, absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 export default function CentrosPage() {
   const centers = listCenters();
   return (
-    <div className="space-y-6">
+    <>
       <JsonLd
         schema={breadcrumbSchema([
           { name: "Início", path: "/" },
@@ -33,41 +35,31 @@ export default function CentrosPage() {
         ])}
       />
 
-      {/* Hero igual ao padrão do site */}
-      <section className="bg-hero-gradient rounded-lg px-8 py-10 text-white">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-            <Building2 size={20} aria-hidden />
-          </div>
-        </div>
-        <h1 className="text-3xl font-bold">Centros da UFSC</h1>
-        <p className="text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.35)] mt-1 max-w-md leading-relaxed text-sm">
-          Escolha o seu centro para ver coordenações, cursos, atléticas e muito mais.
+      <PageHero titulo="Centros da UFSC" voltar={{ href: "/", label: "Início" }} rabisco="onibus">
+        <p>
+          Cada curso faz parte de um centro. Não sabe qual é o seu?{" "}
+          <Link href="/cursos" className="inline-block py-1 font-semibold underline underline-offset-4">
+            Procure pelo curso
+          </Link>
         </p>
-      </section>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {centers.map((center) => (
-          <li key={center.slug}>
-            <Link
-              href={`/centros/${center.slug}`}
-              className="card p-5 flex items-start gap-3 no-underline hover:border-primary hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-150 group h-full"
-            >
-              <div className="section-icon-wrapper icon-blue mt-0.5">
-                <Building2 size={18} aria-hidden />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-semibold text-foreground text-sm leading-snug">{center.title}</h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed line-clamp-2">{center.description}</p>
-              </div>
-              <ChevronRight
-                size={15}
-                className="text-gray-400 group-hover:text-primary flex-shrink-0 mt-1 transition-colors duration-150"
-                aria-hidden
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+      </PageHero>
+
+      <Folha>
+        <h2 className="sr-only">Lista de centros</h2>
+        <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+          {centers.map((center) => (
+            <li key={center.slug} className="border-t-2 border-foreground">
+              <Link href={`/centros/${center.slug}`} className="flex h-full items-start gap-4 py-4 text-foreground">
+                <Rabisco nome={rabiscoDoCentro(center.slug)} className="mt-0.5 h-11 w-11 shrink-0 text-pen" />
+                <span className="min-w-0">
+                  <span className="block text-lg font-bold leading-tight">{center.title}</span>
+                  <span className="mt-1 block text-[15px] leading-snug text-muted-foreground">{center.description}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Folha>
+    </>
   );
 }

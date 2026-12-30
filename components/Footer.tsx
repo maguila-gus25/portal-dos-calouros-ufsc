@@ -4,8 +4,8 @@ import { SugerirCorrecao } from "@/components/SugerirCorrecao";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-16 border-t border-border bg-card">
-      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground">
+    <footer className="dark relative bg-band">
+      <div className="mx-auto max-w-6xl px-5 py-8 text-sm text-muted-foreground">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="space-y-1">
             <p className="font-semibold text-foreground">
@@ -13,7 +13,7 @@ export function Footer() {
             </p>
             <p>Informações oficiais devem sempre ser confirmadas nos canais da UFSC.</p>
           </div>
-          <div className="flex items-center gap-2 shrink-0 flex-wrap rounded-full border border-border bg-background px-3 py-1.5">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap rounded border border-border px-3 py-1.5">
             <span className="text-foreground">Esse projeto é de código livre, aberto e 100% gratuito!</span>
             <a
               href="https://github.com/maguila-gus25/portal-dos-calouros-ufsc"

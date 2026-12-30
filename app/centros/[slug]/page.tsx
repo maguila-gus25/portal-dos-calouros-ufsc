@@ -1,9 +1,11 @@
-import { ArrowRight, ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCenter, listCenters, listCourses } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
+import { ListaCursos } from "@/components/ListaCursos";
+import { PageHero } from "@/components/PageHero";
+import { Folha } from "@/components/Rabisco";
 import { SugerirCorrecao } from "@/components/SugerirCorrecao";
+import { rabiscoDoCentro } from "@/lib/rabiscos";
 import { breadcrumbSchema, SITE_NAME, absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -51,7 +53,7 @@ export default async function CenterPage({ params }: Props) {
   );
 
   return (
-    <article className="space-y-4" aria-labelledby="titulo-centro">
+    <article aria-labelledby="titulo-centro">
       <JsonLd
         schema={breadcrumbSchema([
           { name: "Início", path: "/" },
@@ -60,65 +62,29 @@ export default async function CenterPage({ params }: Props) {
         ])}
       />
 
-      <Link href="/centros" className="inline-flex items-center gap-1 text-sm text-primary-link hover:underline">
-        <ChevronLeft size={15} aria-hidden />
-        Todos os centros
-      </Link>
+      <PageHero
+        id="titulo-centro"
+        titulo={center.title}
+        voltar={{ href: "/centros", label: "Todos os centros" }}
+        rabisco={rabiscoDoCentro(slug)}
+      >
+        <p>{center.description}</p>
+      </PageHero>
 
-      <header className="card p-6 sm:p-8">
-        <h1 id="titulo-centro" className="text-2xl font-bold leading-snug">{center.title}</h1>
-        <p className="text-muted-foreground mt-1">{center.description}</p>
-      </header>
+      <Folha className="space-y-10">
+        {courses.length > 0 && (
+          <section aria-labelledby="cursos-do-centro">
+            <h2 id="cursos-do-centro" className="border-b-2 border-foreground pb-2 text-2xl font-extrabold leading-tight tracking-tight">
+              Cursos deste centro
+            </h2>
+            <ListaCursos courses={courses} />
+          </section>
+        )}
 
-      {courses.length > 0 && (
-        <Link
-          href="#cursos-do-centro"
-          className="btn-primary min-h-[44px] w-full sm:w-auto"
-        >
-          Ver os cursos do {center.title}
-          <ArrowRight size={16} aria-hidden />
-        </Link>
-      )}
+        <div className="prose-content" dangerouslySetInnerHTML={{ __html: center.content_html }} />
 
-      <div className="card p-6 sm:p-8">
-        <div
-          className="prose-content"
-          dangerouslySetInnerHTML={{ __html: center.content_html }}
-        />
-      </div>
-
-      {courses.length > 0 && (
-        <section className="space-y-3" aria-labelledby="cursos-do-centro">
-          <h2 id="cursos-do-centro" className="text-lg font-bold text-foreground">Cursos deste centro</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((course) => (
-              <li key={course.slug}>
-                <Link
-                  href={`/cursos/${course.slug}`}
-                  className="card p-4 flex items-start gap-3 no-underline hover:border-primary hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-150 group h-full"
-                >
-                  <div className="section-icon-wrapper icon-blue mt-0.5">
-                    <GraduationCap size={18} aria-hidden />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-foreground text-sm leading-snug">{course.title}</p>
-                    {course.turno && (
-                      <p className="text-xs text-muted-foreground mt-0.5">{course.turno}</p>
-                    )}
-                  </div>
-                  <ChevronRight
-                    size={15}
-                    className="text-gray-400 group-hover:text-primary flex-shrink-0 mt-1"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <SugerirCorrecao titulo={center.title} caminho={`/centros/${slug}`} />
+        <SugerirCorrecao titulo={center.title} caminho={`/centros/${slug}`} />
+      </Folha>
     </article>
   );
 }

@@ -1,35 +1,33 @@
-import { GraduationCap } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
-import { SearchInput } from "./SearchInput";
-import { ThemeToggle } from "./ThemeToggle";
+import { MenuCelular } from "./MenuCelular";
 import { NavLinks } from "./NavLinks";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 bg-card/90 backdrop-blur-md border-b border-border">
-      <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center gap-3">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 no-underline">
-          <div
-            aria-hidden
-            className="w-9 h-9 rounded-lg bg-hero-gradient text-white flex items-center justify-center shadow-sm"
-          >
-            <GraduationCap size={18} />
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="font-semibold text-sm text-foreground">Portal dos Calouros</span>
-            <span className="text-muted-foreground text-xs">UFSC</span>
-          </div>
+    <header className="dark sticky top-0 z-40 bg-hero text-white">
+      <div className="relative mx-auto flex max-w-6xl items-center gap-1 px-5 py-1.5 md:py-2.5">
+        <Link href="/" className="mr-auto flex min-h-[44px] flex-col justify-center leading-tight text-white no-underline">
+          <span className="text-[17px] font-extrabold tracking-tight">Portal dos Calouros</span>
+          <span className="text-[13px] font-medium">Feito por estudantes, não oficial</span>
         </Link>
 
-        <SearchInput
-          className="order-3 sm:order-2 basis-full sm:basis-auto sm:ml-4 sm:flex-1 sm:max-w-sm"
-          placeholder="Buscar…"
-        />
-
-        <nav aria-label="Navegação principal" className="order-2 sm:order-3 ml-auto flex items-center gap-2 sm:gap-4">
+        <nav aria-label="Navegação principal" className="hidden items-center gap-6 pr-4 md:flex">
           <NavLinks />
-          <ThemeToggle />
         </nav>
+
+        <Link
+          href="/busca"
+          aria-label="Buscar"
+          className="inline-flex h-11 w-11 items-center justify-center rounded text-white hover:bg-white/15"
+        >
+          <Search size={22} aria-hidden />
+        </Link>
+        <div className="hidden md:block">
+          <ThemeToggle />
+        </div>
+        <MenuCelular />
       </div>
     </header>
   );
