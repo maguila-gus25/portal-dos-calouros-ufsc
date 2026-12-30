@@ -35,13 +35,13 @@ Mais sistemas essenciais em [Links importantes](links-importantes.md).
 O ajuste de matrícula é o período em que você pode entrar ou sair de disciplinas
 depois da matrícula inicial. Ele também é feito pelo CAGR.
 
-Os prazos exatos saem no calendário acadêmico oficial. Para 2026, os principais
-períodos de ajuste foram:
+Os prazos exatos saem no calendário acadêmico oficial. Para 2027, os principais
+períodos de ajuste são:
 
-- **2026.1:** ajuste online de 04 a 09/02, com ajustes adicionais em 19 e 20/02.
-  Ajustes excepcionais via coordenação em 09 e 10/03.
-- **2026.2:** ajuste online de 23 a 27/07, com ajuste adicional de 31/07 a 03/08.
-  Ajustes excepcionais via coordenação em 10 e 11/08.
+- **2027.1:** ajuste online de 02 a 05/02, com ajuste adicional em 18 e 19/02.
+  Ajustes excepcionais via coordenação em 01 e 02/03.
+- **2027.2:** ajuste online de 19 a 22/07, com ajuste adicional em 27 e 28/07.
+  Ajustes excepcionais via coordenação em 02 e 03/08.
 
 Consulte as datas atualizadas em [Datas importantes](datas-importantes.md) e
 na fonte oficial: <https://dae.ufsc.br/calendario-academico-de-graduacao/>
@@ -53,12 +53,12 @@ na fonte oficial: <https://dae.ufsc.br/calendario-academico-de-graduacao/>
 Sim, mas existe um prazo. Depois desse prazo, o trancamento não é mais possível e
 a ausência vira reprovação por frequência.
 
-Para 2026, os prazos de trancamento de disciplina isolada (não confundir com trancamento
-de semestre) estão no CAGR — consulte sua coordenação para o procedimento específico.
+O último dia para pedir o **cancelamento de uma disciplina** à coordenação é **05/03/2027** em 2027.1 e
+**06/08/2027** em 2027.2. Não confunda com o trancamento do semestre inteiro.
 
 Os prazos de **trancamento de matrícula no semestre** (trancamento geral) são:
-- **2026.1:** até **22/05/2026**
-- **2026.2:** até **23/09/2026**
+- **2027.1:** até **14/04/2027**
+- **2027.2:** até **15/09/2027**
 
 Depois dessas datas, não é possível mais trancar. Veja mais em
 [Datas importantes](datas-importantes.md).
