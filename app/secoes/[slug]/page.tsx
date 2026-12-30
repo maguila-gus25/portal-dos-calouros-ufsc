@@ -70,11 +70,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SectionPage({ params }: Props) {
   const { slug } = await params;
 
-  const dedicated = DEDICATED_ROUTES[slug];
-  if (dedicated) permanentRedirect(dedicated);
-
+  // Antes de DEDICATED_ROUTES: um slug como "constructor" acharia ali uma propriedade herdada.
   const section = getSection(slug);
   if (!section) notFound();
+
+  const dedicated = DEDICATED_ROUTES[slug];
+  if (dedicated) permanentRedirect(dedicated);
 
   const DedicatedComponent = SECTION_COMPONENTS[slug];
 

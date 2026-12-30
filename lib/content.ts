@@ -202,8 +202,9 @@ export function listSections(): SectionSummary[] {
 }
 
 export function getSection(slug: string): Section | null {
+  // hasOwn: sem ele, slugs como "constructor" acham propriedades herdadas e a rota dá 500.
+  if (!Object.hasOwn(SLUG_MAP, slug)) return null;
   const meta = SLUG_MAP[slug];
-  if (!meta) return null;
   const filePath = path.join(DOCS_DIR, meta.file);
   if (!fs.existsSync(filePath)) return null;
   const parsed = safeMatter(fs.readFileSync(filePath, "utf-8"), filePath);
