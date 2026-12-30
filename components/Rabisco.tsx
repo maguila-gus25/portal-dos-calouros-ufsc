@@ -2,7 +2,7 @@
  * Desenhos a traço de caneta usados como decoração (fundo de caderno, ADR 0014).
  * Todos são originais do projeto e nenhum reproduz símbolo da UFSC. Grade de 64×64.
  */
-const RABISCOS = {
+export const RABISCOS = {
   capelo: ["M4 25C14 20 23 16 32 11c9 5 19 9 28 13-9 5-19 10-28 15C23 34 13 30 4 25Z", "M16 32c0 5-1 9 0 14 9 7 23 7 32-1 1-4 0-9 0-13", "M32 25c8 1 15 3 22 5 1 6 0 11 1 17", "M55 47c-3 3-3 7-4 10 3 1 6 1 8-1-1-3-1-7-4-9Z"],
   mochila: ["M15 27C15 15 22 10 32 10s18 6 18 17c1 10 1 20 0 29-12 2-24 2-35 0-1-10-1-19 0-29Z", "M25 11c-1-8 14-9 14-1", "M21 37c8-1 15-1 23 0 1 6 0 12 0 18", "M21 37c-1 6 0 12 0 19", "M27 22c3 1 7 1 11 0", "M36 38c0 3 1 5 0 7", "M15 34c-5 1-7 4-7 9s1 8 6 9M50 34c5 1 7 4 7 9s-1 8-6 9"],
   bicicleta: ["M15 33c7 0 11 5 11 11s-5 11-11 11S4 50 4 44s4-11 11-11Z", "M49 33c7 0 11 5 11 11s-5 11-11 11-11-5-11-11 4-11 11-11Z", "M15 44 24 25l19-1M24 25l8 19H15M32 44l12-21M49 44 42 16c3-2 6-2 9-1", "M19 20c3-1 6-1 9 0"],
@@ -54,7 +54,7 @@ export function Rabisco({ nome, className = "" }: { nome: NomeRabisco; className
 }
 
 // Altura pseudoaleatória, mas fixa: o rasgo é igual em todo build.
-const PONTOS = Array.from({ length: 55 }, (_, i) => `L${Math.round((i * 1200) / 54)} ${5 + Math.round((Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1) * 9)}`).join(" ");
+export const PONTOS = Array.from({ length: 55 }, (_, i) => `L${Math.round((i * 1200) / 54)} ${5 + Math.round((Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1) * 9)}`).join(" ");
 
 /** Borda de papel rasgado logo abaixo (ou acima) de uma faixa `relative`. A cor vem do `text-*`. */
 export function Rasgo({ acima = false, className = "" }: { acima?: boolean; className?: string }) {

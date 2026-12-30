@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { etapasDoChecklist } from "@/lib/checklist";
-import { getCourse, getSection, listCenters, listCourses, parseBlocks } from "@/lib/content";
-import { organizarFicha } from "@/lib/ficha";
+import { getCourse, getSection, listCenters, listCourses, parseBlocks, type SectionBlock } from "@/lib/content";
+import { organizarFicha, pendente } from "@/lib/ficha";
 import { rabiscoDoCentro } from "@/lib/rabiscos";
 
 describe("etapasDoChecklist", () => {
@@ -17,7 +17,9 @@ describe("etapasDoChecklist", () => {
 describe("organizarFicha", () => {
   const md = `## Coordenação
 - **E-mail:** a@ufsc.br
+- **E-mail da secretaria:** a@ufsc.br
 - **Subcoordenadora:** Fulana
+- **Sala / prédio:** _A preencher_ (Bloco H do CFH — ver [Mapa](../mapa.md))
 
 (ver também [Coordenações](../coordenacoes.md))
 
@@ -38,7 +40,8 @@ _A preencher_
   const texto = JSON.stringify(ficha);
 
   it("tira só o que já apareceu nos campos e mantém o resto", () => {
-    expect(texto).not.toContain("a@ufsc.br");
+    expect(texto).not.toContain("E-mail:");
+    expect(texto).toContain("E-mail da secretaria");
     expect(texto).toContain("Fulana");
     expect(texto).toContain("Fontes:");
   });
@@ -46,14 +49,27 @@ _A preencher_
   it("reúne os campos vazios, mas deixa no lugar o que tem alguma informação", () => {
     expect(ficha.faltando).toEqual(["Empresa júnior", "Dicas de veterano", "Onde estudar / salas"]);
     expect(texto).toContain("pode ser a do centro");
+    expect(texto).toContain("Bloco H do CFH");
     expect(ficha.secoes.map((s) => s.titulo)).toEqual(["Vida do curso", undefined]);
   });
 
-  it("não perde nenhum link das fichas reais", () => {
+  it("nas fichas reais, só some o que a tela já mostra ou a nota padrão do modelo", () => {
+    const itens = (blocks: SectionBlock[]) =>
+      blocks.flatMap((b) => (b.type === "list" ? b.items.map((i) => i.text) : b.type === "paragraph" ? [b.html] : []));
     for (const { slug } of listCourses()) {
-      const blocks = parseBlocks(getCourse(slug)!.content_md);
-      const links = (v: unknown) => new Set(JSON.stringify(v).match(/instagram\.com\/[\w.]+/g));
-      expect([slug, links(organizarFicha(blocks, []))]).toEqual([slug, links(blocks)]);
+      const course = getCourse(slug)!;
+      const mostrados = Object.values(course.metadata.coordenacao ?? {}).filter((v): v is string => !pendente(v));
+      const blocks = parseBlocks(course.content_md);
+      const { coordenacao, secoes } = organizarFicha(blocks, mostrados);
+      const ficou = new Set(itens([...coordenacao, ...secoes.flatMap((s) => s.blocks)]));
+      const perdidos = itens(blocks).filter(
+        (t) =>
+          !ficou.has(t) &&
+          !mostrados.some((v) => t.replace(/[<>]/g, "").endsWith(`** ${v}`)) &&
+          !/A preencher(_|<\/em>)( \((disciplinas puxadas|laboratórios, salas de estudo —)[^]*\))?\.?$/.test(t) &&
+          !t.startsWith("(ver também")
+      );
+      expect([slug, perdidos]).toEqual([slug, []]);
     }
   });
 });

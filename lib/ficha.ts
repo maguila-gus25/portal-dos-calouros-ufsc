@@ -13,19 +13,31 @@ export interface Ficha {
   faltando: string[];
 }
 
-const PENDENTE = /^_A preencher_\s*(\([^]*\))?\s*\.?$/;
+// Rótulos que os campos da tela já dizem. "E-mail da secretaria" ou "WhatsApp" dizem mais, então a linha fica.
+const ROTULO_COMUM = /^(e-mail|telefone|sala|prédio|sala \/ prédio|atendimento|site)$/i;
 const ITEM = /^\*\*(.+?):?\*\*:?\s*([^]*)$/;
 
 export function pendente(valor: unknown): boolean {
   return typeof valor !== "string" || valor.trim() === "" || valor.trim().startsWith("_A preencher_");
 }
 
-const texto = (html: string) => html.replace(/<[^>]+>/g, "").trim();
+// Preserva os autolinks do Markdown (`<https://…>`).
+const texto = (html: string) => html.replace(/<(?!http)[^>]+>/g, "").trim();
+
+/**
+ * O campo não diz nada além de "A preencher". Se a nota entre parênteses cita um lugar, uma sigla
+ * ou um link ("Bloco H do CFH"), ela informa, e a linha continua na ficha.
+ */
+function vazio(valor: string): boolean {
+  const limpo = texto(valor).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/_/g, "");
+  const m = limpo.match(/^A preencher\s*(?:\(([^]*)\))?\s*\.?$/);
+  return m !== null && !/\p{Lu}|http/u.test((m[1] ?? "").replace(/— ver [^—]*$/, ""));
+}
 const igual = (valor: string) => normalizeText(valor.replace(/[<>*_`]/g, "")).replace(/\s+/g, " ").trim();
 
 /**
  * Organiza a ficha para a tela sem perder dado: tira da seção "Coordenação" só as linhas
- * cujo valor é idêntico ao de um campo já mostrado, e reúne os campos vazios.
+ * de rótulo comum cujo valor é idêntico ao de um campo já mostrado, e reúne os campos vazios.
  */
 export function organizarFicha(blocks: SectionBlock[], jaMostrados: string[]): Ficha {
   const mostrados = new Set(jaMostrados.map(igual));
@@ -40,19 +52,19 @@ export function organizarFicha(blocks: SectionBlock[], jaMostrados: string[]): F
   for (const { titulo, blocks: corpo } of partes) {
     const ehCoordenacao = titulo === "Coordenação";
     const restantes = corpo.flatMap((block): SectionBlock[] => {
-      if (block.type === "paragraph" && titulo && /^<em>A preencher<\/em>\s*(\([^]*\))?\.?$/.test(block.html.trim())) {
+      if (block.type === "paragraph" && titulo && vazio(block.html)) {
         ficha.faltando.push(titulo);
         return [];
       }
       if (block.type !== "list") return [block];
       const items = block.items.filter((item) => {
         const [, rotulo, valor = item.text] = item.text.match(ITEM) ?? [];
-        if (PENDENTE.test(valor.trim())) {
+        if (vazio(valor)) {
           const nome = rotulo ?? titulo;
           if (nome) ficha.faltando.push(nome);
           return false;
         }
-        return !(ehCoordenacao && mostrados.has(igual(valor)));
+        return !(ehCoordenacao && ROTULO_COMUM.test(rotulo ?? "") && mostrados.has(igual(valor)));
       });
       return items.length > 0 ? [{ ...block, items }] : [];
     });

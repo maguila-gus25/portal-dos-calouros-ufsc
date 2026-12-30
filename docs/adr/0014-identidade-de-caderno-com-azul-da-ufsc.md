@@ -16,7 +16,9 @@ escolheu esta versão entre seis exemplos. O detalhe está em [identidade-visual
 vínculo*. O risco é real, então a cor só vale junto com estas condições:
 
 - "Feito por estudantes, não oficial" aparece no topo de toda página, além do rodapé.
-- O azul vem sempre com os elementos de caderno. Uma página só com faixa azul e texto não segue esta identidade.
+- O azul vem sempre com os elementos de caderno. Uma página só com faixa azul e texto não segue esta
+  identidade, e a imagem de preview de links também leva papel, rasgo e rabiscos. O ícone do app leva só o capelo
+  rabiscado, porque não cabe mais que isso.
 - Continuam proibidos o brasão, o logotipo, a sigla desenhada e a combinação azul e amarelo da UFSC.
 
 **Descartado:** manter o azul do Facebook (genérico); laranja e preto (o mantenedor preferiu cores frias); ciano com
