@@ -25,13 +25,13 @@ export function pendente(valor: unknown): boolean {
 const texto = (html: string) => html.replace(/<(?!http)[^>]+>/g, "").trim();
 
 /**
- * O campo não diz nada além de "A preencher". Se a nota entre parênteses cita um lugar, uma sigla
- * ou um link ("Bloco H do CFH"), ela informa, e a linha continua na ficha.
+ * O campo não diz nada além de "A preencher". Se a nota entre parênteses cita um lugar, uma sigla,
+ * um número ou um link ("Bloco H do CFH"), ela informa, e a linha continua na ficha.
  */
 function vazio(valor: string): boolean {
   const limpo = texto(valor).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/_/g, "");
   const m = limpo.match(/^A preencher\s*(?:\(([^]*)\))?\s*\.?$/);
-  return m !== null && !/\p{Lu}|http/u.test((m[1] ?? "").replace(/— ver [^—]*$/, ""));
+  return m !== null && !/\p{Lu}|http|\d(?!º)/u.test((m[1] ?? "").replace(/— ver [^—]*$/, ""));
 }
 const igual = (valor: string) => normalizeText(valor.replace(/[<>*_`]/g, "")).replace(/\s+/g, " ").trim();
 
